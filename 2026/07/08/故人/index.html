@@ -1,440 +1,744 @@
-
-
 <!DOCTYPE html>
-<html lang="zh-CN" data-default-color-scheme=auto>
-
-
-
+<html lang="zh-CN">
 <head>
-  <meta charset="UTF-8">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="keywords" content="随笔,生物信息学,思考">
+    
+    
+    <meta name="author" content="Zarathustra929-lab">
+    
+    <!-- Completely eliminate flash of wrong theme -->
+    <script>
+        (function() {
+            const THEME_KEY = "REDEFINE-THEME-STATUS";
+            const DARK = "dark", LIGHT = "light";
+            
+            // Get preferred theme
+            function getTheme() {
+                try {
+                    const saved = localStorage.getItem(THEME_KEY);
+                    if (saved) {
+                        const { isDark } = JSON.parse(saved);
+                        return isDark ? DARK : LIGHT;
+                    }
+                } catch (e) {}
+                
+                return matchMedia("(prefers-color-scheme: dark)").matches ? DARK : LIGHT;
+            }
+            
+            // Apply theme to document
+            function applyTheme(theme) {
+                const isDark = theme === DARK;
+                const root = document.documentElement;
+                
+                // Set classes for compatibility
+                root.classList.add(theme);
+                root.classList.remove(isDark ? LIGHT : DARK);
+                root.style.colorScheme = theme;
+            }
+            
+            // Initial application
+            const theme = getTheme();
+            applyTheme(theme);
+            
+            // Listen for system preference changes
+            matchMedia("(prefers-color-scheme: dark)").addEventListener("change", ({ matches }) => {
+                // Only update if using system preference (no localStorage entry)
+                if (!localStorage.getItem(THEME_KEY)) {
+                    applyTheme(matches ? DARK : LIGHT);
+                }
+            });
+            
+            // Set body classes ASAP (before DOMContentLoaded)
+            (function() {
+                const addBodyClass = () => {
+                    const b = document.body;
+                    if (!b) return false;
+                    b.classList.add(theme + "-mode");
+                    return true;
+                };
 
-  <link rel="apple-touch-icon" sizes="76x76" href="/img/apple-touch-icon.png">
-  <link rel="icon" href="/img/favicon-32.png">
-  
+                // Try immediately
+                if (addBodyClass()) return;
 
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no">
-  <meta http-equiv="x-ua-compatible" content="ie=edge">
-  
-  <meta name="theme-color" content="#25231f">
-  <meta name="author" content="Zarathustra929-lab">
-  <meta name="keywords" content="随笔,生物信息学,思考">
-  
-    <meta name="description" content="有些事只适合收藏。">
+                // Observe until body exists
+                const mo = new MutationObserver(() => {
+                    if (addBodyClass()) mo.disconnect();
+                });
+                mo.observe(document.documentElement, { childList: true, subtree: true });
+            })();
+        })();
+    </script>
+    
+    <!-- preconnect -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    
+    <!--- Seo Part-->
+    
+    <link rel="canonical" href="https://zarathustra929-lab.github.io/2026/07/08/故人/"/>
+    <meta name="robots" content="index,follow">
+    <meta name="googlebot" content="index,follow">
+    <meta name="revisit-after" content="1 days">
+    
+    
+        
+        <meta name="description" content="有些事只适合收藏。不能说，也不能想，却又不能忘。">
 <meta property="og:type" content="article">
 <meta property="og:title" content="故人">
 <meta property="og:url" content="https://zarathustra929-lab.github.io/2026/07/08/%E6%95%85%E4%BA%BA/index.html">
 <meta property="og:site_name" content="Thus Spoke Zarathustra">
-<meta property="og:description" content="有些事只适合收藏。">
+<meta property="og:description" content="有些事只适合收藏。不能说，也不能想，却又不能忘。">
 <meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://zarathustra929-lab.github.io/img/bg/bg.jpg">
 <meta property="article:published_time" content="2026-07-08T14:16:33.000Z">
 <meta property="article:modified_time" content="2026-09-16T12:22:59.889Z">
 <meta property="article:author" content="Zarathustra929-lab">
 <meta property="article:tag" content="雾中随笔">
-<meta name="twitter:card" content="summary_large_image">
-  
-  
-  
-  <title>故人 - Thus Spoke Zarathustra</title>
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://zarathustra929-lab.github.io/img/bg/bg.jpg">
+    
+    
+    <!--- Icon Part-->
+    <link rel="icon" type="image/png" href="/img/favicon-32.png" sizes="192x192">
+    <link rel="apple-touch-icon" sizes="180x180" href="/img/favicon-32.png">
+    <meta name="theme-color" content="#a8802c">
+    <link rel="shortcut icon" href="/img/favicon-32.png">
+    <!--- Page Info-->
+    
+    <title>
+        
+            故人 | Thus Spoke Zarathustra
+        
+    </title>
 
-  <link  rel="stylesheet" href="https://lib.baomitu.com/twitter-bootstrap/4.6.1/css/bootstrap.min.css" />
-
-
-
-  <link  rel="stylesheet" href="https://lib.baomitu.com/github-markdown-css/4.0.0/github-markdown.min.css" />
-
-  <link  rel="stylesheet" href="https://lib.baomitu.com/hint.css/2.7.0/hint.min.css" />
-
-  <link  rel="stylesheet" href="https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.css" />
-
-
-
-<!-- 主题依赖的图标库，不要自行修改 -->
-<!-- Do not modify the link that theme dependent icons -->
-
-<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1749284_5i9bdhy70f8.css">
+    
+<link rel="stylesheet" href="/fonts/Chillax/chillax.css">
 
 
+    <!--- Inject Part-->
+    
+        
+            
+    
+            
+    
+            
+                
+                    
+            
+    
 
-<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1736178_k526ubmyhba.css">
-
-
-<link  rel="stylesheet" href="/css/main.css" />
-
-
-  <link id="highlight-css" rel="stylesheet" href="/css/highlight.css" />
-  
-    <link id="highlight-css-dark" rel="stylesheet" href="/css/highlight-dark.css" />
-  
-
-
-
-  
-<link rel="stylesheet" href="/css/skin.css">
-<link rel="stylesheet" href="/css/structure.css">
+    
+<link rel="stylesheet" href="/css/style.css">
 
 
+    
+        
+<link rel="stylesheet" href="/css/build/tailwind.css">
 
-  <script id="fluid-configs">
-    var Fluid = window.Fluid || {};
-    Fluid.ctx = Object.assign({}, Fluid.ctx)
-    var CONFIG = {"hostname":"zarathustra929-lab.github.io","root":"/","version":"1.9.9","typing":{"enable":true,"typeSpeed":70,"cursorChar":"_","loop":false,"scope":[]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"hover","icon":""},"progressbar":{"enable":true,"height_px":2,"color":"#a8802c","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"TEXT"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"expand_all":true,"placement":"right","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":0},"lazyload":{"enable":true,"loading_img":"/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":false,"follow_dnt":true,"baidu":null,"google":{"measurement_id":null},"tencent":{"sid":null,"cid":null},"leancloud":{"app_id":null,"app_key":null,"server_url":null,"path":"window.location.pathname","ignore_local":false},"openkounter":{"server_url":"https://open-kounter.mintimate.cn","path":"window.location.pathname","ignore_local":false},"umami":{"src":null,"website_id":null,"domains":null,"start_time":"2024-01-01T00:00:00.000Z","token":null,"api_server":null}},"search_path":"/local-search.xml","include_content_in_search":true};
+    
 
-    if (CONFIG.web_analytics.follow_dnt) {
-      var dntVal = navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack;
-      Fluid.ctx.dnt = dntVal && (dntVal.startsWith('1') || dntVal.startsWith('yes') || dntVal.startsWith('on'));
-    }
+    
+<link rel="stylesheet" href="/fonts/GeistMono/geist-mono.css">
+
+    
+<link rel="stylesheet" href="/fonts/Geist/geist.css">
+
+    <!--- Font Part-->
+    
+    
+    
+    
+    
+    
+
+    <script id="hexo-configurations">
+    window.config = {"hostname":"zarathustra929-lab.github.io","root":"/","language":"zh-CN","path":"search.xml"};
+    window.theme = {"articles":{"style":{"font_size":"16px","line_height":1.5,"image_border_radius":"14px","image_alignment":"center","image_caption":false,"link_icon":true,"delete_mask":false,"title_alignment":"left","headings_top_spacing":{"h1":"3.2rem","h2":"2.4rem","h3":"1.9rem","h4":"1.6rem","h5":"1.4rem","h6":"1.3rem"}},"word_count":{"enable":true,"count":true,"min2read":true},"author_label":{"enable":true,"auto":false,"list":[]},"code_block":{"copy":true,"style":"mac","highlight_theme":{"light":"github","dark":"vs2015"},"font":{"enable":false,"family":null,"url":null}},"toc":{"enable":true,"max_depth":3,"number":false,"expand":true,"init_open":true},"copyright":{"enable":true,"default":"cc_by_nc_sa"},"lazyload":true,"pangu_js":false,"recommendation":{"enable":false,"title":"推荐阅读","limit":3,"mobile_limit":2,"placeholder":"/images/wallhaven-wqery6-light.webp","skip_dirs":[]}},"colors":{"primary":"#a8802c","secondary":null,"default_mode":"light"},"global":{"fonts":{"chinese":{"enable":false,"family":null,"url":null},"english":{"enable":false,"family":null,"url":null},"title":{"enable":false,"family":null,"url":null}},"content_max_width":"1000px","sidebar_width":"210px","hover":{"shadow":true,"scale":false},"scroll_progress":{"bar":false,"percentage":true},"website_counter":{"url":"https://cn.vercount.one/js","enable":true,"site_pv":true,"site_uv":true,"post_pv":true},"single_page":false,"preloader":{"enable":false,"custom_message":null},"side_tools":{"gear_rotation":true,"auto_expand":false},"open_graph":{"enable":true,"image":"/img/bg/bg.jpg","description":"有些事只适合收藏。不能说，也不能想，却又不能忘。"},"google_analytics":{"enable":false,"id":null}},"home_banner":{"enable":true,"style":"fixed","image":{"light":"/img/bg/bg.jpg","dark":"/img/bg/bg.jpg"},"title":"Thus Spoke Zarathustra","subtitle":{"text":["有些事只适合收藏。不能说，也不能想，却又不能忘。"],"hitokoto":{"enable":false,"show_author":false,"api":"https://v1.hitokoto.cn"},"typing_speed":100,"backing_speed":80,"starting_delay":500,"backing_delay":1500,"loop":false,"smart_backspace":true},"text_color":{"light":"#fff","dark":"#d1d1b6"},"text_style":{"title_size":"2.8rem","subtitle_size":"1.5rem","line_height":1.2},"custom_font":{"enable":false,"family":null,"url":null},"social_links":{"enable":false,"style":"default","links":[{"icon":"fa-brands fa-github","url":null},{"icon":"fa-brands fa-twitter","url":null},{"icon":"fa-solid fa-at","url":"you@example.com"},{"icon":"fa-brands fa-telegram","url":null},{"icon":"/images/custom-icon.svg","url":null}],"qrs":[{"icon":"fa-brands fa-weixin","qr":null},{"icon":"/images/custom-icon.svg","qr":null}]}},"plugins":{"feed":{"enable":false},"aplayer":{"enable":false,"type":"fixed","audios":[{"name":null,"artist":null,"url":null,"cover":null,"lrc":null}]},"mermaid":{"enable":true,"version":"11.4.1","theme":{"light":"default","dark":"dark"}}},"version":"2.9.0","navbar":{"auto_hide":false,"color":{"left":"#25231f","right":"#25231f","transparency":65},"width":{"home":"1200px","pages":"1000px"},"links":{"Home":{"path":"/","icon":"fa-regular fa-house"},"总目":{"path":"/","icon":"fa-regular fa-house"},"档案":{"path":"/archives","icon":"fa-regular fa-archive"},"箱箧":{"path":"/categories","icon":"fa-regular fa-folder"},"铭":{"path":"/tags","icon":"fa-regular fa-tags"},"关于":{"path":"/about","icon":"fa-regular fa-user"},"友":{"path":"/links","icon":"fa-regular fa-link"}},"search":{"enable":true,"preload":true}},"page_templates":{"friends_column":2,"tags_style":"blur","masonry":{"batch_size":12,"initial_batch_size":24}},"home":{"sidebar":{"enable":true,"position":"left","first_item":"menu","announcement":null,"show_on_mobile":true,"links":null},"article_date_format":"auto","excerpt_length":200,"categories":{"enable":true,"limit":3},"tags":{"enable":true,"limit":3}},"footer":{"runtime":true,"icon":"<i class=\"fa-solid fa-heart fa-beat\" style=\"--fa-animation-duration: 0.5s; color: #f54545\"></i>","start":"2022/8/17 11:45:14","statistics":true,"customize":null,"icp":{"enable":false,"number":null,"url":null}},"footerStart":"2022/8/17 11:45:14","mermaid":{"style":{"light":"default","dark":"dark"}}};
+    window.lang_ago = {"second":"%s 秒前","minute":"%s 分钟前","hour":"%s 小时前","day":"%s 天前","week":"%s 周前","month":"%s 个月前","year":"%s 年前"};
+    window.i18n = {"search":"站内搜索您需要的内容...","toc":"目录","prev":"上一页","next":"下一页","prev_posts":"上一篇","next_posts":"下一篇","page":"第 %d 页","recent_posts":"最新文章","share":"分享","powered_by":"由 %s 驱动","theme":"主题","rss_feed":"RSS Feed","category":"分类","categories":"分类","tag":"标签","tags":"标签","post":"文章","posts":"文章","tagcloud":"标签云","comment":"评论","comments":"评论","top":"置顶","sticky":"置顶","go-back-home":"回到首页","masonry_loading":"照片加载中...","image_viewer":"图片查看器","close":"关闭","exif":{"title":"EXIF","cards":{"camera":"相机","lens":"镜头","exposure":"曝光","other":"其他"},"fields":{"make":"品牌","model":"机型","date_taken":"拍摄时间","lens_model":"镜头","focal_length":"焦距","focus_mode":"对焦模式","shutter":"快门","aperture":"光圈","iso":"感光度","exposure_program":"曝光程序","exposure_compensation":"曝光补偿","metering_mode":"测光模式","flash":"闪光灯","white_balance":"白平衡","latitude":"纬度","longitude":"经度","altitude":"海拔"},"status":{"loading":"加载中...","no_exif":"无 EXIF 信息","library_missing":"EXIF 库未加载","image_source_missing":"图片地址不可用","unavailable":"EXIF 不可用（可能被 CORS 阻止或缺少元数据）","flag_unavailable":"EXIF 不可用"}},"home":"首页","archive":"归档","archives":"归档","about":"关于","links":"链接","link":"链接","friends":"友情链接","friend":"友情链接","timeline":"时间轴","shuoshuo":"说说","bookmarks":"书签","site_uv":"访问人数","site_pv":"总访问量","read_more":"阅读全文","wordcount":"字","min2read":"分钟","changelog":"更新日志","status":"状态","runtime":"博客已运行","days":"天","hours":"小时","minutes":"分钟","seconds":"秒","optimized_by":"并由 Evan 进行优化","rights":"版权所有","site_posts":"共撰写了 %s 篇文章","site_wordcount":"共 %s 字","copyright":{"title":"标题","author":"作者","link":"链接","create_time":"创建于","update_time":"更新于","license_title":"版权声明","license_content":"本文章采用 %s 进行许可。","all_rights_reserved":"版权所有 &#169 %s，禁止转载。","public_domain":"本文为公有领域作品，可自由转载、引用。"},"ago":{"second":"%s 秒前","minute":"%s 分钟前","hour":"%s 小时前","day":"%s 天前","week":"%s 周前","month":"%s 个月前","year":"%s 年前"},"create_time":"创建","update_time":"更新","expired":"这篇文章最后更新于 %s 天前，内容可能已经过时。"};
+    window.data = {"masonry":false};
   </script>
-  <script  src="/js/utils.js" ></script>
-  <script  src="/js/color-schema.js" ></script>
-  
+    
+    <!--- Fontawesome Part-->
+    
+<link rel="stylesheet" href="/fontawesome/fontawesome.min.css">
 
+    
+<link rel="stylesheet" href="/fontawesome/brands.min.css">
 
-  
-<meta name="generator" content="Hexo 8.1.2"><link rel="alternate" href="/atom.xml" title="Thus Spoke Zarathustra" type="application/atom+xml">
+    
+<link rel="stylesheet" href="/fontawesome/solid.min.css">
+
+    
+<link rel="stylesheet" href="/fontawesome/regular.min.css">
+
+    
+    
+    
+    
+<meta name="generator" content="Hexo 8.1.2"><style>mjx-container[jax="SVG"] {
+  direction: ltr;
+}
+
+mjx-container[jax="SVG"] > svg {
+  overflow: visible;
+}
+
+mjx-container[jax="SVG"][display="true"] {
+  display: block;
+  text-align: center;
+  margin: 1em 0;
+}
+
+mjx-container[jax="SVG"][justify="left"] {
+  text-align: left;
+}
+
+mjx-container[jax="SVG"][justify="right"] {
+  text-align: right;
+}
+
+g[data-mml-node="merror"] > g {
+  fill: red;
+  stroke: red;
+}
+
+g[data-mml-node="merror"] > rect[data-background] {
+  fill: yellow;
+  stroke: none;
+}
+
+g[data-mml-node="mtable"] > line[data-line] {
+  stroke-width: 70px;
+  fill: none;
+}
+
+g[data-mml-node="mtable"] > rect[data-frame] {
+  stroke-width: 70px;
+  fill: none;
+}
+
+g[data-mml-node="mtable"] > .mjx-dashed {
+  stroke-dasharray: 140;
+}
+
+g[data-mml-node="mtable"] > .mjx-dotted {
+  stroke-linecap: round;
+  stroke-dasharray: 0,140;
+}
+
+g[data-mml-node="mtable"] > svg {
+  overflow: visible;
+}
+
+[jax="SVG"] mjx-tool {
+  display: inline-block;
+  position: relative;
+  width: 0;
+  height: 0;
+}
+
+[jax="SVG"] mjx-tool > mjx-tip {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+mjx-tool > mjx-tip {
+  display: inline-block;
+  padding: .2em;
+  border: 1px solid #888;
+  font-size: 70%;
+  background-color: #F8F8F8;
+  color: black;
+  box-shadow: 2px 2px 5px #AAAAAA;
+}
+
+g[data-mml-node="maction"][data-toggle] {
+  cursor: pointer;
+}
+
+mjx-status {
+  display: block;
+  position: fixed;
+  left: 1em;
+  bottom: 1em;
+  min-width: 25%;
+  padding: .2em .4em;
+  border: 1px solid #888;
+  font-size: 90%;
+  background-color: #F8F8F8;
+  color: black;
+}
+
+foreignObject[data-mjx-xml] {
+  font-family: initial;
+  line-height: normal;
+  overflow: visible;
+}
+
+.MathJax path {
+  stroke-width: 3;
+}
+
+mjx-container[display="true"] {
+  overflow: auto hidden;
+}
+
+mjx-container[display="true"] + br {
+  display: none;
+}
+</style><link rel="alternate" href="/atom.xml" title="Thus Spoke Zarathustra" type="application/atom+xml">
 </head>
 
 
 <body>
-  
+	<div class="progress-bar-container">
+	
 
-  <header>
-    
-
-<div class="header-inner" style="height: 70vh;">
-  <nav id="navbar" class="navbar fixed-top  navbar-expand-lg navbar-dark scrolling-navbar">
-  <div class="container">
-    <a class="navbar-brand" href="/">
-      <strong>Thus Spoke Zarathustra</strong>
-    </a>
-
-    <button id="navbar-toggler-btn" class="navbar-toggler" type="button" data-toggle="collapse"
-            data-target="#navbarSupportedContent"
-            aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
-      <div class="animated-icon"><span></span><span></span><span></span></div>
-    </button>
-
-    <!-- Collapsible content (desktop) -->
-    <div class="collapse navbar-collapse" id="navbarSupportedContent">
-      <ul class="navbar-nav ml-auto text-center">
-        
-          
-          
-          
-          
-            <li class="nav-item">
-              <a class="nav-link" href="/" target="_self">
-                <i class="iconfont icon-home-fill"></i>
-                <span>总目</span>
-              </a>
-            </li>
-          
-        
-          
-          
-          
-          
-            <li class="nav-item">
-              <a class="nav-link" href="/archives/" target="_self">
-                <i class="iconfont icon-archive-fill"></i>
-                <span>档案</span>
-              </a>
-            </li>
-          
-        
-          
-          
-          
-          
-            <li class="nav-item">
-              <a class="nav-link" href="/categories/" target="_self">
-                <i class="iconfont icon-category-fill"></i>
-                <span>箱箧</span>
-              </a>
-            </li>
-          
-        
-          
-          
-          
-          
-            <li class="nav-item">
-              <a class="nav-link" href="/tags/" target="_self">
-                <i class="iconfont icon-tags-fill"></i>
-                <span>铭</span>
-              </a>
-            </li>
-          
-        
-          
-          
-          
-          
-            <li class="nav-item">
-              <a class="nav-link" href="/about/" target="_self">
-                <i class="iconfont icon-user-fill"></i>
-                <span>关于</span>
-              </a>
-            </li>
-          
-        
-          
-          
-          
-          
-            <li class="nav-item">
-              <a class="nav-link" href="/links/" target="_self">
-                <i class="iconfont icon-link-fill"></i>
-                <span>友</span>
-              </a>
-            </li>
-          
-        
-        
-          <li class="nav-item" id="search-btn">
-            <a class="nav-link" target="_self" href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
-              <i class="iconfont icon-search"></i>
-            </a>
-          </li>
-          
-        
-        
-          <li class="nav-item" id="color-toggle-btn">
-            <a class="nav-link" target="_self" href="javascript:;" aria-label="Color Toggle">
-              <i class="iconfont icon-dark" id="color-toggle-icon"></i>
-            </a>
-          </li>
-        
-      </ul>
-    </div>
-  </div>
-</nav>
-
-<!-- Mobile grid menu overlay -->
-<div id="mobile-grid-menu" class="d-lg-none">
-  <div class="mobile-grid-menu-inner">
-    <div class="container">
-      <div class="row">
-        
-          
-          
-          
-          
-            <div class="col-4 mobile-grid-cell">
-              <a href="/" target="_self">
-                <div class="mobile-grid-item">
-                  <i class="iconfont icon-home-fill"></i>
-                  <span>总目</span>
-                </div>
-              </a>
-            </div>
-          
-        
-          
-          
-          
-          
-            <div class="col-4 mobile-grid-cell">
-              <a href="/archives/" target="_self">
-                <div class="mobile-grid-item">
-                  <i class="iconfont icon-archive-fill"></i>
-                  <span>档案</span>
-                </div>
-              </a>
-            </div>
-          
-        
-          
-          
-          
-          
-            <div class="col-4 mobile-grid-cell">
-              <a href="/categories/" target="_self">
-                <div class="mobile-grid-item">
-                  <i class="iconfont icon-category-fill"></i>
-                  <span>箱箧</span>
-                </div>
-              </a>
-            </div>
-          
-        
-          
-          
-          
-          
-            <div class="col-4 mobile-grid-cell">
-              <a href="/tags/" target="_self">
-                <div class="mobile-grid-item">
-                  <i class="iconfont icon-tags-fill"></i>
-                  <span>铭</span>
-                </div>
-              </a>
-            </div>
-          
-        
-          
-          
-          
-          
-            <div class="col-4 mobile-grid-cell">
-              <a href="/about/" target="_self">
-                <div class="mobile-grid-item">
-                  <i class="iconfont icon-user-fill"></i>
-                  <span>关于</span>
-                </div>
-              </a>
-            </div>
-          
-        
-          
-          
-          
-          
-            <div class="col-4 mobile-grid-cell">
-              <a href="/links/" target="_self">
-                <div class="mobile-grid-item">
-                  <i class="iconfont icon-link-fill"></i>
-                  <span>友</span>
-                </div>
-              </a>
-            </div>
-          
-        
-        
-          <div class="col-4 mobile-grid-cell" id="mobile-search-btn">
-            <a href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
-              <div class="mobile-grid-item">
-                <i class="iconfont icon-search"></i>
-                <span>搜索</span>
-              </div>
-            </a>
-          </div>
-        
-        
-          <div class="col-4 mobile-grid-cell" id="mobile-color-toggle-btn"
-               data-label-light="开灯"
-               data-label-dark="关灯">
-            <a href="javascript:;" aria-label="Color Toggle">
-              <div class="mobile-grid-item">
-                <i class="iconfont icon-dark" id="mobile-color-toggle-icon"></i>
-                <span id="mobile-color-toggle-label">关灯</span>
-              </div>
-            </a>
-          </div>
-        
-      </div>
-    </div>
-  </div>
+	
 </div>
 
-  
+<main class="page-container" id="swup">
 
-<div id="banner" class="banner" parallax=true
-     style="background: url('/img/bg/bg.jpg') no-repeat center center; background-size: cover;">
-  <div class="full-bg-img">
-    <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.3)">
-      <div class="banner-text text-center fade-in-up">
-        <div class="h2">
-          
-            <span id="subtitle" data-typed-text="故人"></span>
-          
+	
+
+	<div class="main-content-container flex flex-col justify-between min-h-dvh">
+		<div class="main-content-header">
+			<header class="navbar-container px-6 md:px-12">
+    <div class="navbar-content transition-navbar ">
+        <div class="left">
+            
+            <a class="logo-title" href="/">
+                
+                Thus Spoke Zarathustra
+                
+            </a>
         </div>
 
-        
-          
-  <div class="mt-3">
-    
-      <span class="post-meta mr-2">
-        <i class="iconfont icon-author" aria-hidden="true"></i>
-        Zarathustra929-lab
-      </span>
-    
-    
-      <span class="post-meta">
-        <i class="iconfont icon-date-fill" aria-hidden="true"></i>
-        <time datetime="2026-07-08 22:16" pubdate>
-          2026年7月8日 晚上
-        </time>
-      </span>
-    
-  </div>
+        <div class="right">
+            <!-- PC -->
+            <div class="desktop">
+                <ul class="navbar-list">
+                    
+                        
+                            
 
-  <div class="mt-1">
-    
-      <span class="post-meta mr-2">
-        <i class="iconfont icon-chart"></i>
-        
-          1.5k 字
-        
-      </span>
-    
+                            <li class="navbar-item">
+                                <!-- Menu -->
+                                <a class=""
+                                   href="/"
+                                        >
+                                    <i class="fa-regular fa-house fa-fw"></i>
+                                    首页
+                                    
+                                </a>
 
-    
-      <span class="post-meta mr-2">
-        <i class="iconfont icon-clock-fill"></i>
-        
-        
-        
-          13 分钟
-        
-      </span>
-    
+                                <!-- Submenu -->
+                                
+                            </li>
+                    
+                        
+                            
 
-    
-    
-  </div>
+                            <li class="navbar-item">
+                                <!-- Menu -->
+                                <a class=""
+                                   href="/"
+                                        >
+                                    <i class="fa-regular fa-house fa-fw"></i>
+                                    总目
+                                    
+                                </a>
 
+                                <!-- Submenu -->
+                                
+                            </li>
+                    
+                        
+                            
 
-        
-      </div>
+                            <li class="navbar-item">
+                                <!-- Menu -->
+                                <a class=""
+                                   href="/archives"
+                                        >
+                                    <i class="fa-regular fa-archive fa-fw"></i>
+                                    档案
+                                    
+                                </a>
 
-      
+                                <!-- Submenu -->
+                                
+                            </li>
+                    
+                        
+                            
+
+                            <li class="navbar-item">
+                                <!-- Menu -->
+                                <a class=""
+                                   href="/categories"
+                                        >
+                                    <i class="fa-regular fa-folder fa-fw"></i>
+                                    箱箧
+                                    
+                                </a>
+
+                                <!-- Submenu -->
+                                
+                            </li>
+                    
+                        
+                            
+
+                            <li class="navbar-item">
+                                <!-- Menu -->
+                                <a class=""
+                                   href="/tags"
+                                        >
+                                    <i class="fa-regular fa-tags fa-fw"></i>
+                                    铭
+                                    
+                                </a>
+
+                                <!-- Submenu -->
+                                
+                            </li>
+                    
+                        
+                            
+
+                            <li class="navbar-item">
+                                <!-- Menu -->
+                                <a class=""
+                                   href="/about"
+                                        >
+                                    <i class="fa-regular fa-user fa-fw"></i>
+                                    关于
+                                    
+                                </a>
+
+                                <!-- Submenu -->
+                                
+                            </li>
+                    
+                        
+                            
+
+                            <li class="navbar-item">
+                                <!-- Menu -->
+                                <a class=""
+                                   href="/links"
+                                        >
+                                    <i class="fa-regular fa-link fa-fw"></i>
+                                    友
+                                    
+                                </a>
+
+                                <!-- Submenu -->
+                                
+                            </li>
+                    
+                    
+                        <li class="navbar-item search search-popup-trigger">
+                            <i class="fa-solid fa-magnifying-glass"></i>
+                        </li>
+                    
+                </ul>
+            </div>
+            <!-- Mobile -->
+            <div class="mobile">
+                
+                    <div class="icon-item search search-popup-trigger"><i class="fa-solid fa-magnifying-glass"></i>
+                    </div>
+                
+                <div class="icon-item navbar-bar">
+                    <div class="navbar-bar-middle"></div>
+                </div>
+            </div>
+        </div>
     </div>
-  </div>
+
+    <!-- Mobile sheet -->
+    <div class="navbar-drawer h-dvh w-full absolute top-0 left-0 bg-background-color flex flex-col justify-between">
+        <ul class="drawer-navbar-list flex flex-col px-4 justify-center items-start">
+            
+                
+                    
+
+                    <li class="drawer-navbar-item text-base my-1.5 flex flex-col w-full">
+                        
+                        <a class="py-1.5 px-2 flex flex-row items-center justify-between gap-1 hover:!text-primary active:!text-primary text-2xl font-semibold group border-b border-border-color hover:border-primary w-full "
+                           href="/"
+                        >
+                            <span>
+                                首页
+                            </span>
+                            
+                                <i class="fa-regular fa-house fa-sm fa-fw"></i>
+                            
+                        </a>
+                        
+
+                        
+                    </li>
+            
+                
+                    
+
+                    <li class="drawer-navbar-item text-base my-1.5 flex flex-col w-full">
+                        
+                        <a class="py-1.5 px-2 flex flex-row items-center justify-between gap-1 hover:!text-primary active:!text-primary text-2xl font-semibold group border-b border-border-color hover:border-primary w-full "
+                           href="/"
+                        >
+                            <span>
+                                总目
+                            </span>
+                            
+                                <i class="fa-regular fa-house fa-sm fa-fw"></i>
+                            
+                        </a>
+                        
+
+                        
+                    </li>
+            
+                
+                    
+
+                    <li class="drawer-navbar-item text-base my-1.5 flex flex-col w-full">
+                        
+                        <a class="py-1.5 px-2 flex flex-row items-center justify-between gap-1 hover:!text-primary active:!text-primary text-2xl font-semibold group border-b border-border-color hover:border-primary w-full "
+                           href="/archives"
+                        >
+                            <span>
+                                档案
+                            </span>
+                            
+                                <i class="fa-regular fa-archive fa-sm fa-fw"></i>
+                            
+                        </a>
+                        
+
+                        
+                    </li>
+            
+                
+                    
+
+                    <li class="drawer-navbar-item text-base my-1.5 flex flex-col w-full">
+                        
+                        <a class="py-1.5 px-2 flex flex-row items-center justify-between gap-1 hover:!text-primary active:!text-primary text-2xl font-semibold group border-b border-border-color hover:border-primary w-full "
+                           href="/categories"
+                        >
+                            <span>
+                                箱箧
+                            </span>
+                            
+                                <i class="fa-regular fa-folder fa-sm fa-fw"></i>
+                            
+                        </a>
+                        
+
+                        
+                    </li>
+            
+                
+                    
+
+                    <li class="drawer-navbar-item text-base my-1.5 flex flex-col w-full">
+                        
+                        <a class="py-1.5 px-2 flex flex-row items-center justify-between gap-1 hover:!text-primary active:!text-primary text-2xl font-semibold group border-b border-border-color hover:border-primary w-full "
+                           href="/tags"
+                        >
+                            <span>
+                                铭
+                            </span>
+                            
+                                <i class="fa-regular fa-tags fa-sm fa-fw"></i>
+                            
+                        </a>
+                        
+
+                        
+                    </li>
+            
+                
+                    
+
+                    <li class="drawer-navbar-item text-base my-1.5 flex flex-col w-full">
+                        
+                        <a class="py-1.5 px-2 flex flex-row items-center justify-between gap-1 hover:!text-primary active:!text-primary text-2xl font-semibold group border-b border-border-color hover:border-primary w-full "
+                           href="/about"
+                        >
+                            <span>
+                                关于
+                            </span>
+                            
+                                <i class="fa-regular fa-user fa-sm fa-fw"></i>
+                            
+                        </a>
+                        
+
+                        
+                    </li>
+            
+                
+                    
+
+                    <li class="drawer-navbar-item text-base my-1.5 flex flex-col w-full">
+                        
+                        <a class="py-1.5 px-2 flex flex-row items-center justify-between gap-1 hover:!text-primary active:!text-primary text-2xl font-semibold group border-b border-border-color hover:border-primary w-full "
+                           href="/links"
+                        >
+                            <span>
+                                友
+                            </span>
+                            
+                                <i class="fa-regular fa-link fa-sm fa-fw"></i>
+                            
+                        </a>
+                        
+
+                        
+                    </li>
+            
+
+            
+            
+        </ul>
+
+        <div class="statistics flex justify-around my-2.5">
+    <a class="item tag-count-item flex flex-col justify-center items-center w-20" href="/tags">
+        <div class="number text-2xl sm:text-xl text-second-text-color font-semibold">2</div>
+        <div class="label text-third-text-color text-sm">标签</div>
+    </a>
+    <a class="item tag-count-item flex flex-col justify-center items-center w-20" href="/categories">
+        <div class="number text-2xl sm:text-xl text-second-text-color font-semibold">3</div>
+        <div class="label text-third-text-color text-sm">分类</div>
+    </a>
+    <a class="item tag-count-item flex flex-col justify-center items-center w-20" href="/archives">
+        <div class="number text-2xl sm:text-xl text-second-text-color font-semibold">9</div>
+        <div class="label text-third-text-color text-sm">文章</div>
+    </a>
+</div>
+    </div>
+
+    <div class="window-mask"></div>
+
+</header>
+
+
+		</div>
+
+		<div class="main-content-body transition-fade-up">
+			
+
+			<div class="main-content">
+				<div class="post-page-container flex relative justify-between box-border w-full h-full">
+	<div class="article-content-container">
+
+		<div class="article-title relative w-full">
+			
+			<div class="w-full flex items-center pt-6 justify-start">
+				<h1 class="article-title-regular text-second-text-color tracking-tight text-4xl md:text-6xl font-semibold px-2 sm:px-6 md:px-8 py-3">故人</h1>
+			</div>
+			
+		</div>
+
+		
+		<div class="article-header flex flex-row gap-2 items-center px-2 sm:px-6 md:px-8">
+			<div class="avatar w-[46px] h-[46px] shrink-0 rounded-medium border border-border-color p-px">
+				<img src="/img/about-avatar.jpg">
+			</div>
+			<div class="info flex flex-col justify-between">
+				<div class="author flex items-center">
+					<span class="name text-default-text-color text-lg font-semibold">Zarathustra929-lab</span>
+					
+					<span class="author-label ml-1.5 text-xs px-2 py-0.5 rounded-small text-third-text-color border border-shadow-color-1">Lv2</span>
+					
+				</div>
+				<div class="meta-info">
+					<div class="article-meta-info">
+    <span class="article-date article-meta-item">
+        <i class="fa-regular fa-pen-fancy"></i>&nbsp;
+        <span class="desktop">2026-07-08 22:16:33</span>
+        <span class="mobile">2026-07-08 22:16:33</span>
+        <span class="hover-info">创建</span>
+    </span>
+    
+        <span class="article-date article-meta-item">
+            <i class="fa-regular fa-wrench"></i>&nbsp;
+            <span class="desktop">2026-09-16 20:22:59</span>
+            <span class="mobile">2026-09-16 20:22:59</span>
+            <span class="hover-info">更新</span>
+        </span>
+    
+
+    
+        <span class="article-categories article-meta-item">
+            <i class="fa-regular fa-folders"></i>&nbsp;
+            <ul>
+                
+                
+                    
+                        
+                        <li>
+                            <a href="/categories/%E5%AF%BB%E9%9B%BE%E5%90%AF%E4%BA%8B/">寻雾启事</a>&nbsp;
+                        </li>
+                    
+                    
+                
+            </ul>
+        </span>
+    
+    
+        <span class="article-tags article-meta-item">
+            <i class="fa-regular fa-tags"></i>&nbsp;
+            <ul>
+                
+                    <li>
+                        <a href="/tags/%E9%9B%BE%E4%B8%AD%E9%9A%8F%E7%AC%94/">雾中随笔</a>&nbsp;
+                    </li>
+                
+            </ul>
+        </span>
+    
+
+    
+    
+    
+    
+        <span class="article-pv article-meta-item">
+            <i class="fa-regular fa-eye"></i>&nbsp;<span id="busuanzi_value_page_pv"></span>
+        </span>
+    
 </div>
 
+				</div>
+			</div>
+		</div>
+		
+
+		
 
 
-</div>
-
-  </header>
-
-  <main>
-    
-      
-
-<div class="container-fluid nopadding-x">
-  <div class="row nomargin-x">
-    <div class="side-col d-none d-lg-block col-lg-2">
-      
-
-    </div>
-
-    <div class="col-lg-8 nopadding-x-md">
-      <div class="container nopadding-x-md" id="board-ctn">
-        <div id="board">
-          <article class="post-content mx-auto">
-            <h1 id="seo-header">故人</h1>
-            
-              <p id="updated-time" class="note note-info" style="">
-                
-                  
-                    本文最后更新于 2026年9月16日 晚上
-                  
-                
-              </p>
-            
-            
-              
-              <div class="hbe hbe-container" id="hexo-blog-encrypt"
+		<div class="article-content markdown-body px-2 sm:px-6 md:px-8 pb-8">
+			<div class="hbe hbe-container" id="hexo-blog-encrypt"
      data-hbe-format="4"
      data-wpm="密码不对，再试一次。"
      data-whm="密码不对，再试一次。"
-     data-salt="9bde8b748a33cec6a3e5b840c5e4ecf4eebd2a266bdaed8f79f96cc14616deba"
-     data-nonce="954d1c7c9c93812ea7fd1af1"
+     data-salt="ef26cfbdb122856a63e632b7577ecc908061558305d0899a5f3f08e1d1780cd3"
+     data-nonce="cb3d6d885d34960ff475acf3"
      data-kdf-iterations="600000"
      data-auto-save="false">
   <script id="hbeData" type="hbeData">
-    eda5a2a14fc9bc0985a8fad9b0206c6261f3d92e6fec7d10f2c16011b9b81ba65bffa10f63ce8e36d31070beb290ad2d32c9af8763bb7df9d01b8ccfd4ed70499f64964894139d27cc770fcd8573d2bd5213d78e1d0a621135a209278a9d1bd87c8bfcb72acf3423a75796e11032bf499cd4bb6f8e0b12db153ec0149da1bef7016667cf83aea8a00ac58b424691d60118fdfab29d0a6f0b86a31fe3c26e842cf8cf20bd30b5bb82086d33795c273975aed7f80d440861c3f3f2737a22b93f443d024c95bb04e23835fdd58b01e1c3061b6fc51215305407794bb28c82a61c491d6ea62cfe75f72ff049d0cdc2fb92442705d2033c5b6a4cd0209e881ed00c4848dc97bd9da5311147cd8d07b4350db9b2b42ca7d4e21c4b6205d31f72b006aa4684d4a9f8736a1394dab7a9b90c94961c8b3eefe5614eeb2cdcfece2032930f9b8e3a72addc32204d6ea8f539b8e5c8cd0b3aa0ced61e25c47d867c1be6a8ee66f455ff020f55ddce7a74cd47dcfde6eb7fb787b56540a3843b2b68192c7f88bf471307cd5bf4515160027cabea6b5506e5db02f55a3af6efa18b2b8bb8076047d370a22b98c27b9313ae5e9e6cfabaafa5166bed21f281d7f4fd4bb2d26d71851fc8f31f036794236150381d6ebeba14aa8884b64b084806f46acb99eec5590d98c03076d008ec04df43ae9ac0c99f8d51dbbdc144410fcddeed85660d73491fc1f04ce4b0e0191fc39212ef88f384b104809c7ac53205c6455de21387e144da79eebff36cd690075f5521becec0d4027c255b422a6c39a0b2cc09da9af5fa20ba0cbe828820ecb923b7d4ce7af35a48c3b57605b38c061d94efd0f9828a52afb54c99b13cfa6a40c1ea236b8b31a5322606e205a72c6863d44b1856fb1aaf25be59e19fe06e48cbcb96315527a228ab8246ca6fa5ae64bca6754928f53a448f8055e4a5c61d83bdd5a949a40b7b6241322fe592ddd59fc44c15352f6e731bef38227b47f8b6dc668fec94f25cf905e8b2ed8cbfae2135e2f2ba0accfd2c139609b236f612473cf69093f36c56efd544fe9bf069ac5b5c7efa7e2d7abd8a656de6be072cde1116796b869ff755b499d5787c94550c720ff8da89746de6cb8b29f1f89fbd32d4fa22a539c8d99cf85483c2cdfb4225b604b78cc2dac92c834f5b4fe8d2e2c4ea3e07932859e1e6539243ff1f6b9b891172d47639c5010748189f421161445d5528e1b1f7964049e0be924662ada9706e6239b9dc6501ad753be7501af805dc4d49c4715d2730efa0a044b1a60841c502e6b8e829ed0a5bf9bda08c9408923236c6a03513dd1568074012db6d543adc95efcc8bfe2acde882d4ca001c91e8921e4b064fca536ebc646d4b590d0f349750cfc87e30ce107d2af11985911f838b39a9e2242fc9f4fdad62a68765be11b3fe4ff3c1b50f5c9f420a7fb43162511945033df42057d721bc976f3661a03e57bf3637bc6aaada4e7d745ea4ccdd95efd68594975fb4bef57379b45ed21dbf26a48fe40f07ac5ba603b899eba1e959c5f94d62589c0ec1e8c78e51a3b0e0409502d60d34bad5ad22f4506fb63e393f6bbbf7bef3b52731d65c4860586efd8278fa14e9a01d604b6faa773705e9170b791fcfb4d4ab7ef7c55ca1a0f8926428adf578099209afd35fb94f9c747c19540525c177547de50c250bd8790764811c99d3562c9130dc684dffaeb4ec37fd3c8e12b54b60c81834c8abb5a4942417953a82215a623f5cccebb335c5df7acd4c48d7f247f7cea014cc6be747e573cecad7e68e8a33537cc1e0d76542a79d9f030e3bb01445e35cd19b6b6354778f24786ec8238789824b219622f276567db4dcd3f7eee57efc1c9efcbfe9e8bc9ccffa010b9e2c36e1af3e5ec2927f608c7a04f90cc05ca24ac9accac84878dce09eed0158af54399a1598143a6406e4e8b1b474f225c7238873bb072967110a597904617605879889b097a65998748aa8582a692d8f7a8069e8ff0cb59a9db4e6140b6734c9bf02820b7bd03020375a783d4a5f5cb41b69531ebb72ad192eaabceb5d810bf336cd86930e3e14ddc1e5a7ae46ee68565b1f49dfd32d56bed428bfcec887ee1fe732b1d807f07b0b7104ae20baa718fa95114ff5ad12481fa999a4887a2b4aedfb823a77b8bd2c9f3a5f6489376752e7a045206450ce4d1ece9d98979268e822b15dc89954c056caa8284ad4664bc1bbc649e26a9ff3c314198c48a1f2999fec3878c96c4d43127d2c96d229b4bc1cea1ce38bd586df1a72baa83992827a422477a5e4d201599d98a26583e65e3530b800cf93f4b42496c90d5eb6803a1b6ad14c3fd51546a78ff2b5d9b14708e2f5d631cb5177d50151ac4b2db6fc5d84ffa602995677970e0545d0b8761170435dcbe18a23ba8c9fe902d1a02a6fa5e38988e04c12b451d1b090a4004ff920f14c0a2ef6f7b4789df4e246515a86b079f480bee689ae45be3b994bf1d417860a5e90f3f0d86a80bd69c2a739be4c479becf7efa7b4c63fae33b00741d5cc359a14a1421a229eb55a5299ac77ea895dff6ae6e1720fd17cc6e3569151b767cc879674b3384ac663b790243818f8aae06b1b6be3136d0d02b79475193c67e28262e5dcbfe5606a95fee582a34248f98e54ca54f8baf3dcbf4791119d92bac5ad999a1d67341a1a813a279072682a051638f22d34c9cf6e21e04b10d25772f1e7d92f2a832018debde78ef1a38d125513bb57a62c6f44ff992e528af84cb560d64bc6d96dbd7a61a7c2d3cb8d26de9a0209cc88c548ac73f89a5e4bede91473f3db4edd3955194b690f40223ee59aa0b5cc8aaab91d264ddafb1f667761c09b3f2e92fe132d3051c07510a90cd7c3952bc41daa5a37f9ff6de49020454f093e22685a4a18942c5287eb8c0f8b70735a05b502f33dcc9d9eb1c0d90daa6d158a842412306f66d563130a806afa8de9e1d4fb0b056e1d1f1a2a091e23510f3ca1f977ff3426d32312b1dfcb54ba5d26976b7f50bfa7542e03216817444c470395056aa003a37cab64009efbefae9070a66768f04342bd480edcfbe0ced8a332a166f826855efc1aa1ea46d976fc9aedcabaafc9c38f33793287707ad4e53fff317b18a5385489b939e616dd7b3cb6f3ac9ec95e061dab5bbcbb6d20941f523010587376bc0501fd1579560c568fc5fa379979e2e7ce4a4071f697a3a9d4aca7b5c8e04f2f3382ef4beb5918763b03648ab56161081fbbde7d38ecf42532d6517bc767419535b24f465df2ed7111eba030e2d6d1aa392436953732f10c7e37ffa26e3a373a281d04a025774160573e55c7110a19ea0921b44e546c73adb17e152a2eebb1de8946929e095b3c8c2abebf35fc5e67589f234df85f3785e03b5468a6d631ab06d4e6f534594cfa566ba852916d0db924b732c9831be3e399d39c1b144213293f7bbc0d272848e95f72694a0e20bffc8df28f055fdb02ef4dc42e265387ee699f7c354c431dc48a28ec0bf180eb09f5e1080ba9fec11b85d29c067cd9820bff2069f7de12ab3cf45a72bee50d1371d08533631d0b10a9a318aba70c8118a1c3f8d86d44d06d588354ea3d3abea998e63fde5e94a5b5cdcf4b9cf06a118b58b01cf27efc10c581144d8d841a8d3161bd1e268d75a9acbf62eba4da07d3c85a5bcc2b9e07ed19a96d5c1df139697e62dc9c0a6d59af804b152115eedd13adb7296dbf1f948e678a79430dc69de09719379555093c9c6b857b24848f1a7960041a0b35f6c798958c3d7c271323b77ad770ccdd51a36ced0dee38c5c6ec643cc54472fb4ed5ec6b2167428a5849efe9803a4b1fa53350259999ed94f9d40cfda8f5be607d6215377f798e5179d2f195922e0a1110abe831d772be2b2c9534bb568df8ff5e557c24f6aa81f58987c75229bc9e3092f8085cef47c4c04058ef02fb234c139954bac594e8e467bacd74c97ed41768e0c7aef29f14869fd74d9ea3f6a80dd76f278c78a115ec2ac87870bd0be998dfd0dd8ca78594e85891975945ab1bc3418b11eb677f3894e16bfcfc9cbe8aecf2c2bcfd33d8b25db7bc4aed80aab40146cfa3ef60611aeaccf1c91737efdeec671343f6513c75720032b3a4d4874f2848ff6a49aaa484db49267c4490d09ee4e8e70314ffd87daf0e476358e737684f3f74681ef52547745dd630c3f2d9e5642a58cdbba294ed279cf02af77fc2ee06fe83461c0a454290e42af518f1ac6cf6a411703178c65efa096caec8547ad81d758debf3c7e529e32e6b85ae05542c97ba81e4079093d6034eb3dbb9200f0854a2aa12b48be931f9f6e0c5e883e74074196897753dff6d55ee81f01355d76ce5fc15056c8d3dce9095dd3ef380cdc9c0a094f5db33c19ac4cbad06004929f9665bab9da8578fec1867d1f2ec58aade52d22c29f21d1e030d89ddc79322cde5bded193b2d7bf5cd4b78b37830f5ab4bb72a91d1465d94b4e8bc81d627e781dbbac0d22530c9dba23fb09f7b8b75295722cdef24a73a28d6fa9b6c652237dd5a3779da8cf77a09f010d24365ab9fc9ed08075792005210432ea3768756b51ad768d53d09126b6813c100070b9ef11011962938333b8c473491cdc0dc5c1c6fe7c6ffd8a10c2e8d743f3d7bdcce457b7b5ccd982da1674f09dd4024e58a9aa838395748864238009c85b64a38ffa3b8aaefbefebf1109b5ede2da79b2ef13cac124243ca5d1b3933beccc8d6b3147d189489f3daa8ba29b09bb8a93fc62bd99541dedad81a9d1b63874a310825fbb7d9c1d3d2f134a9289897390f8da88c042ec3b360bd8cfcf77863ddf965e344643ed957b1f7a5f8cd780ff6a2cda7d2572961bf01f74f9e531a41839c7a2a1cb295a451c0d16cf7e95b73cd8a8797281d34f5a726aa462ea7351ad31bf9068bf2346f6de39441a21255c53e09ab3780cc1b80e702436cf501d66eb95613e532e988a734041f14e3a6c2d65ef794d501652c343d5efa40c35687b468a4029a8d0b563b8cfe2eba3c2ccfa6eaedfcac003024837d53ebffa38a6edb6aae452f06dc19988a8b06757153b692e179a7f488a39427af71ab83222482ddd8d775665eeadb7798317ecee054554276e577cd7484d675a6f2625df2d950b18c463a593c8d794ca89bc7bb462a5088fb5adc26e3250e1125b9ab90ea2aae2c8ff2bf4fb454ba31c1fc44bc7e0543c0365d1ba94bcd2bc214ff30983231cf4785eef375a6f8a8506d62ccc1b43758ad0d8e86543a1735e9e559b351d3d25cc1a11bc7686166b8d14bdfd6b397f86de1b405b825950901b91526b449f9a39b46cd8d1e9f56c2b283f85185b98639ea88c4318dda8a43c5282d844fba3d58a6d1639038e2207bbe897f8d9d6d4db7f14a4f4bc8c3ee8d170a97a5175ea90e58702485889d685d2c51ddf196ac65e38544b650e2c5419960b4899fab6f2317cd3b1ff5aa5caba3f0d89e9c71bee1ef0963c303c13177aa6851f7ef8f0e00e9a9e86b5c02a6f839cf6f9d0675df08b7310cc7071c12d981928ce3d250615650981297684d683ab51738a0717d0f68fd5e72fb45ce70de77c797e4d378c23e743001f8c07b4af3b166c3bf3c8ffbb3c9aada9b02070359f08c605d4247bae552cb05f79453674cda4cfe068f9ef9552b153018c70bb9f0af20a6cddb122b79e11f2dd9f0905720567786053f3eabae5e0df9a65d895dd82771f5d05f004589a1796dba3b7f8248fbc38f80279ade3b10ed902363619513defa28766678430f5d56b123196a7c0ade9752c15c571ce79f86b6688a87963cef6dec58da526209e5d8f432f2e6caba42d4464cbfd87278a3f10708e4f169af5f1c5c48d7e56edf380ce28341ddb7c11b2e0d2d6275fc8d543c3ec3fbaa611b0a8488b22bfd0b005af1be7ae7fa81d7f56e59368b113f4e9b0762ce717b7b499cd199d19e4a65b63020d7a0d4855a702e1d4e88da728f59508f9c777667a8793f5ef87460802e218211ee5d31b13ad072ee960c626988b101fbb464cad0acf4c58e77d40f26592a364225a9f51b4164926d96f6f4edeef9c83dc2f3d72d9bd3eefbf6b27114569dfd3c80e1a07f9236cc7c6f09bd71d44c55af0c79ce7c0821083667dec1ab9e139418126489330908c658f63450b8959fbb7835ad990636c318a3de33f4b0a7d93ce1765b5d0d99451cc76a9d96b916ae2fbe6cd302966932d63fd657e2554457713c31d53a368129d2a3d3417d6582ab2be8673f15744679b4f2fe1b157202fd8463a19ad7b27a93cd1a2b3e67c1da24ba6e34a59cb38ea165686c2a661db83f19b30a40c8bc38d1886f75e65e4c8b590798ad3337e52eaeafb93d6a8a36ce33de3d2f1b791d0a01e49dce1218836d0beaaf8838b593bb178d1b9d943cffc2aeaed60568578e5395680f39ef010ae61815ac69c97f8d258ff1dd92f091e3447b2b58927194a343e8cd8d8a94891b22551ad620d03a6850d2b33c651ce3a7db5def564bff9a6f30ffa13bc7d68e4c90842a2f9294db43262445e13c370303ab182c7c58a387489d959d5f83860b380acbb17054f74601e1e65ef5a33eee9e0aab0b95a
+    408f89a6baf457fe1d8d32e5efe725f6b60609bae22cab513e46c5662714e06007bb23a2b09da58b5f518cf711200af71066d327722984d7a52d68c65599a31a2d30d396aec2034935a49a301c3712905d377d9eeb9e95a44e9e6e82880185fc5573916c5ce73d50cb9d1a794f1c903fcb8343126fcba15ff8913685880581849a40f3c40b998f43f692deba3d2f3c141246c0c6a05c29b4ddad9a7b7074dbaf854de280be6aeed98c4ace070430a0cf4906227609bcb137d27853718c42a94a03f0a8c00a6b2cc7b9e1a95277a132ab0e249d0b26d2fb01ca31a2f6d0dba9a7aecb9c5484ad82b775a4a01f664df4fe3636ac5110e4c46eb022c029338de6c69637b0352eedf61a41d9fb0593bdf675558cb04b52c86b2920f56ad58a6407a5e88efd6bdb60bfaf4d468865d49d9bf4fa8958c57f77dc77d2ceeab6bf58598215db936c11e2375e47de3f635ffe1ecb8e93ad3eb6aab41c5732d0b8cb72ca776fba5727d5c6e27125e2f32e939fd677bc7951f5f2633c7eeb56c6ba1a9322e8b57f41f0f5e652fbadac5decdb94b514aca5b5187d3b18f82068b80bd44b31f8561539b9a627d7b18a68c17cf8ae4db30aefa09729f5af8368086bb787918c2f460d7dec65945e1e6ae72e2440f60761e708a8db97d42c2f41efd1d69bd1c0342e3259398a30baddd7f5052147ed85f8a17fda5651b878abbd5938379e8fd998b587b4124f77c7ed98b6c094312965f82db29c6cbea1dd0856f1280bd7ba2c3de3d2ed78bfb38df20fb43f45446cc0e7f5c7e55629afdcee9830e4e099229908a0a00acacb0a3641410e5dd380cb0dbd6a65d2722f339d4dcfcca637dcece86643c76c2df32502eb95879dd9b206115b9602d4abb9bbe26dc2bb39ceb921bc37f9339f904c2ff487cba5a0200a572093c49404a062cd5606c562dae3d56a2ae0cc695b5fdb7e4761f26d99abd10c9d09533b83b048482f161093686121d60308008395ea80d86b91ea672cd7b0c91695de6af903ba058b136f624be06eeb6014f8fc9d471fcdbadbd27fd74c6e92eda3b8d89a7f5a01ad5e2859a5739cd7cf9538e397d7a2b0fc64016fd59f9e8495cffad32b157dba359106e4414772b7067676e3f0704284abc22c96706212a2dfca9a6424a11996c81ca049f6225b8cac717e7c71c6f443a7e0aea3df074f1f8ce73b3fd5a0d011a7c428cd5ea895f971195acfd04769e287a6009c5161e6d0793492da8fbbe73d84c4e7e241bf4d19efad070c4f57f9d9d008b75fa9cc084dda1c86738741e77c9868936af3a266c2eea0737f4fc6b9315c146733255fb5be6658087b21ad26126379d09238687279e6af01a52634e4198c0732f1fa987e328a06906acfef358cd50407132c94e5ba08a2713d3be1b04426659525e4653a07cfd60701ea8ae0b469f983d7600c72bd4751c5b938a318921f18932553c204018538b10ca788f07973954ec1d3ce37ff7c1f73c68717d94ac413cf359aae31a765a24a956332cc602fdc6ce3b1c83e09b7ff1040b89d9f54ca473887e62e56659af5086d209e2c3f391521b0461ea9c5b14f0f168fe1541cf0e93c81ce8efc2ab27dab807e59c4751cb4cf5c3b02cb7326a3a75ef482a43043695359f099b73bedf40cb1912c282b305afa45b9b476e79c271545a4d85fd252257f626a100ffd981e13c386172363e517bb85c06c65f6088e5543253af6dbcea7f5a1cb9aaff23a21a543f59aedefab87b8afe9e9ead6ae4d7de14f96de892d28c2115b67cb4e63486a122f607fe02a32c71b9862aa4d9e21cc9890cdef9e861a5a2e3b3a2692f910da53e36ec706a2adff4e6d71d8150a5a368d69c2d3a874bba269f2a4ed27ae431ec5a3cf07e558979bd2b5ae6b9b92a1fabd493ba4db2fe24685d336b30057036e78d6fe2f0397c5aa7b6f472e6eedc7cf96df4cb6990404c460a807e15e3bbd1375b947414488f6e6597e8f7b0d190e79bbefa1a989096037d4ece62375521ad67574349aa304e7b3279ee4eef93211220109227c0a0ac5a0578e6c38b7cef9888180df9c200c00ab2e1b815b3040783fc7bdd7edeb488f1424a81c1a3441fb979575feca40421ac0e851f2fa6277787069c785daf5f9a3537531bd7a02f6fdc080b1c7eda45a097be52d57f8560b3f7331e3f6ab0131f7a5a14550cee3efa9b7e32643116b07520d5536490099925204bda3b1820828c4114fa3e6ed7af96fd12874b758d287bdfa7d0958a7b936c520e4a98b0893a5cdd93e42b6153fc617f587643d46e3aa99defd7d780c5684e220900de92f4e9f20c1aeb1dfff7c2354f4f6e5d9790a7ce1c2595972682f38d736c3fc6d4d1ddee4cf92ef14256d91ce8495f21daa4bc1dd3987f138c9a21d514b263a5ff820f1b587490a377bbc49095fd0643115ed0bd576e1909eed5b39fe8775a927e81e09de5aab5dbdcefae04bb0d129839484ed8798bb2001e2b81927044841b10a4c3269e3dbc758f086814a663d0f0997a036f02c66664f4dfc9e6ec604c59c40ff529183b4e607bd4eb2ebf9a6a96f761314adf6bb8c9a3f8c4df829987b4aebdd6030fab0582e7b1858b53165963c3648b40cfaddd1450594594c748037d929eadbfd2f4aa4ac7d8d809a9297fc2e417bd9ca185d6ee2a6706d2173154e747969f61f3a00b25636c014cc8e67624dfc8451c00c44f3a64e3cd77529cf154f6df148d686b520d5ee19fd4025d92c081fad4536d05af0cadad1bd29cbc138e1f6e09318094579051948bb6fae76cf352bd7051b1632c1a9edfba7ff95bd5c94188abbe90ba080990c27bde61c414889873e6c3a5cd7db5d5f4b317e5e5ecc1529b4876ca7b0787a69c9cbebd2da19b2c84286d89683a637a975a7a1c0ae65d78e15c59b7faf847b4f7b49e0a282c2527147ed95f567350b4d5cd04de94254ab4cc2d327e11c498dfd6935cac6eb7cbfc27adc7747e401e76c60d344172cbdf29602c066608a1208dfe85b3911d417eabe852a00a50d91881e1c114b85f1fe05f24a87965f0565138df7905f171019f4e1eb4fc604033c16f8d289adb074b5825577b9aa891c1cbe34122cdc79d395c673711952aed0b2047b1c50f9bfe299f2d37c3afd4f165e2a998af0a86eff71dab43be217bc05b20111a96b03aa5b758f2133b6c9df7197dd6c4880db47069de345738406341c6fb2a3c45438e14ff9858aa87f1368dce7efaa8df01f23fbc73241173db2043b3f6a59f9951dfe8fb0254e179df1b38232ce80db5e8765e862018cf3243ef9ec87f98961569ce4b601e2980931b374397f34bc035e3cb144b9d10aa200424c1ab99eced2f362861ce02611d42bf2fa2af448857ae44d052ce6bd7866e4efa6731f065a6725c54186fc7c80bc5b43ac4110cc74f90f1d59f9b30c546a9a7af8fd214e76a445435adde6e5817e9b0bc24f0219315670f4db796353eb22c10bb7415fbe4c831859039851ef15e79377fa9ae696ba6d9575a2344954aa7ac0f12afe34a2521a023fb656f5157c761357a661f4a673f1d47200674f7d1b0a4cc9af84a3fc1c91d5a0e6899690f26287fe27977f509ad8e315f651f23d1f8df9211d84d04140edfd412da7d9e33e2b14bfed2be810e4f3c0c3f577769b09e68dfa83a81ea73f3a56562758b48ac54a3c5ed1a4393692a583c8765982e54b3b6e7c2c598d09f2de48d6c2527333d8b32c98a4089c46acce70991ede59dae0933664a22f1af158db4ac77accb05943f3548e803068d10906e68c4beac0baf732974de5ee396726935636a2015b625e74c5af39cff818bce1b0aec696adacd6fd4286d3e97dcbab5b757982e8f7c75be7c714fb57a801b84ab202f2f48190ac933cec7526d5ab5436fdef8f8e61c1fdfebe61d6c2600efc7f1dbe68f38a37d7b86a05d47edd13cbc485cb79bf4026eb31cdbc4d580eb9277ea3f58bfb61de9ae52c705cfe89cd136eff15eafcfbee38b41c89f0fcd222abc3471dcb87f471530d26f9dd3fdbbb1d81050e30b9dd63ae128f7023f10e1fa90cf289b872d5ec3433e04a2b408ee7307b07f2dff921ef7eb45f7834c0e934d6362a16f83a3edc26c54736264b9ec93104ccad1a634282d9c1a2590051e8df5e001755f95d36e5193d07408926cb16b5b80a138dcf59bf3539ed9baf649ecede86fe24f888756b9a3dd98790a5b83889b87c6052352ff6288e3feb13c72663c0509c30ffc2a7e5cf6ae5ad1cd8c51bb363a7c19e0df121c2ec84738d1675824dacd241342234fa747b50429b1dcada884716c11c959435b718ece62904bf316ef8eff3d28d6d1a92379143fbe1689f03d6052dce00468ef051012e880b75e53d67e3fcc606c53f4f8e5356f74e00691efbcf4945cd4cc6de1f559bc104a5f5bb5dac89f10df3c8229bac6d07a3a9c55444c87e1fe6269beec133a2500f8346a6537316f2176d3b9101ba6d83f0effbfbbbce9ffc285ed9c98d3ab61b3fbe39a50c81824a82a0241927baf874eeae7faee3fa3c80985f53aea01669e0494b756903af6ac6a882880f676dd1227123d13e8a83bd9aaceb12ae132ab047918f528572a340313f4aac171ffb3524b3358bcbc57f113c3db2027b39f74fb8fc3faeb4957d5d705bf182bb2c16f331682d33dde3ae4b1f5f7d55c0d7f4ca733a1b5ceb5075e7f4b5f6d0d28633010e399aabf2048f9e20c2e235eb5d4598bfd268023af4b529da3c4b5308056fadf71857ec17c9eecb7fb17725ace1e927b17fa491db6baf2ab7de0fd17b6f176848485c38ddbf30be58799c901b9ace06262372741534704776c728911a4b00d48aec546eccda205ec38ceab7dcb106fb78ca61ee7b746255c89b628d334bf6217fcf84e7fad7641f114ca1ad0a4e356457c5f032fe5fbe24a37bdbdd482a1e36ad75c8825abc260847378c4a2513646b8fbff4aec1eb9858cd2e22023148bebc87036b91a5fd54640fedb5ada8a6cf577c5082bf923d3856115dc433dff8637cd1accb6981a92f7018962cebdff86fd5e974d2e6786f7b860782503ebd4a5bedca35611b08eedf5caa8d7b48870748b0f11f6d154a3a227db9e5f7438ae2a1a0ee13d04eb3d1a51491d391c4de9f7af48b95ccd552e706bcb362224bb491be83b7ffa8e395eee82fa063437ad4f0716059b0d46c03ad3e5fd354cf72e7873a97f727065e494cadf56512ea47b65e6ec82673e31374055962f7a6e86950cafa0ab7a6a884e88ebec901bb594032c1ef8417b655d3244e54f02e4dac144a51f2198a5093f90635d6f7ac09571f4230ba506064c79ef0b24852d30b8cf12d3aa5d1979a036703b1471070be6eb8afbdd3da13107dea2ca22336993a556a91b5dfe6f828118f1f237995ba96d0591efc9452279fac25b5d1928768f3a5f7074f9652b7c87de07f07deeae3d0eb4c4b7be5afe5fcee98197287fd7bcd316c0b16699897966b791834a46ce1c1b50f89664883265d6a429a26770210bf436385ee9e13c3a6ff02ce2c0df8535372ca9cb954a35ccc29cc190324366e77ee83cfc682d9a8ea5d2616bc33521cf66f3b63f1856fbca7a4f05e95803787a099a17c8373a364edaa255139c50f1380410892531ee91e1105a42d41a3f7e43fa8e79b51cd254bcf9be666cb0cfd87d56ff4ae3b619c207bf9122ce6cca9f73e56d024638c75be270a729d16f4ceed7a0c0af2cf23314e0b188091008779ecae2d69f8b3aff410b4bdf88cc1a1b0c2d531072340d8e5df8fc8f754b643c71433de055010288d5385b1398901440d8fe075568d5bebbed6e921d0894dea264f46d6e0c3a7248321ae8156df030fe8c822d497e1591f1155ce5eabb2f011c9ded2763c326e97431eabace0a0dd8b01c5b2f5571792a729121f7d0feb4c9d4b82b0101fccf2071591f8b0cd64bdc0d05f0a68659ac43cf4d2a2ced86a5c2bad2678c8a07284054cb55ebfff999ba40fdb2980d0e61a5723d6caf3af020a1888c1536cc5e2bf24685537f2932548508edebaddad2cbf02e5c11a29f25920422ecec9f2a5622f2c9c6db7f1d7faf7b94b4370e0c954492f52c60e830fbc24ffac505eab1860043ea8076b5e20753f5b86dc161eda0f706038b02d5335e5ef62188265d27e56f6becb289128c264eafee162bbdf5f01e670268fa2f2e4e0e66bb24794e8f906aaa5e0273cb4a5d2732dd061df152284f567762dccec1486cad6a92f60faeec343f8b84438a9f68e66f04949596b9fb0fad13c4d9d91e543ae6d6f8746a2a465ad4984a1674006dbc2894ac8561607266734fd88a7649ed9205ab842d06afc8908c7c1c8fee6b9965d7ba77083552ea395d14997768f623499668d4707dc8a27418a852be9b5963171601d3b0917d3c0d305eeb34ec4a3176dd72a70a5d183fd808d207eadedc1ec5797f95dd662a2c69f15a928c11bd123f404b9ad30ef824eaba4df5ccb94442d14b3fe2052f67308adda56e6f0edb6545867ca4969c861d4ef1e1ee3f49013b98bc4d7ac36ca318d3a8e942196c9ad8bd5f222be249fddf1606a48182a083064d287fa93ecc1a91d76e77a78ea26248c63ae
   </script>
   <div class="hbe hbe-content">
     <form id="hbeForm" class="hbe hbe-form" onsubmit="return false">
@@ -450,454 +754,497 @@
   </div>
 </div>
 <script data-pjax src="/lib/hbe.51dd9f3b98.js"></script><link href="/css/hbe.style.css" rel="stylesheet" type="text/css">
-              
+		</div>
 
-              
-            
-            <hr/>
-            <div>
-              <div class="post-metas my-3">
-  
-    <div class="post-meta mr-3 d-flex align-items-center">
-      <i class="iconfont icon-category"></i>
-      
-
-<span class="category-chains">
-  
-  
-    
-      <span class="category-chain">
+		
+		<div class="post-copyright-info w-full my-8 px-2 sm:px-6 md:px-8">
+			<div class="article-copyright-info-container">
+    <ul>
+        <li><strong>标题:</strong> 故人</li>
+        <li><strong>作者:</strong> Zarathustra929-lab</li>
+        <li><strong>创建于
+                :</strong> 2026-07-08 22:16:33</li>
         
-  <a href="/categories/%E5%AF%BB%E9%9B%BE%E5%90%AF%E4%BA%8B/" class="category-chain-item">寻雾启事</a>
-  
-  
-
-      </span>
-    
-  
-</span>
-
-    </div>
-  
-  
-    <div class="post-meta">
-      <i class="iconfont icon-tags"></i>
-      
-        <a href="/tags/%E9%9B%BE%E4%B8%AD%E9%9A%8F%E7%AC%94/" class="print-no-link">#雾中随笔</a>
-      
-    </div>
-  
-</div>
-
-
-              
-
-              
-                <div class="post-prevnext my-3">
-                  <article class="post-prev col-6">
-                    
-                    
-                      <a href="/2026/07/19/%E8%A7%82%E6%83%B3%C2%B7%E5%85%B6%E4%BA%8C/" title="观想·其二">
-                        <i class="iconfont icon-arrowleft"></i>
-                        <span class="hidden-mobile">观想·其二</span>
-                        <span class="visible-mobile">上一篇</span>
-                      </a>
-                    
-                  </article>
-                  <article class="post-next col-6">
-                    
-                    
-                      <a href="/2026/07/03/%E8%A7%82%E6%83%B3/" title="观想">
-                        <span class="hidden-mobile">观想</span>
-                        <span class="visible-mobile">下一篇</span>
-                        <i class="iconfont icon-arrowright"></i>
-                      </a>
-                    
-                  </article>
-                </div>
-              
-            </div>
+            <li>
+                <strong>更新于
+                    :</strong> 2026-09-16 20:22:59
+            </li>
+        
+        <li>
+            <strong>链接:</strong> https://zarathustra929-lab.github.io/2026/07/08/故人/
+        </li>
+        <li>
+            <strong>
+                版权声明:
+            </strong>
+            
 
             
-  
-  
-    <article id="comments" lazyload>
-      
-    <div id="giscus" class="giscus"></div>
-    <script type="text/javascript">
-      Fluid.utils.loadComments('#giscus', function() {
-        var options = {"repo":"Zoroaster929/Zoroaster929.github.io","repo-id":"R_kgDOOCynbQ","category":"Announcements","category-id":"DIC_kwDOOCynbc4DFu7d","theme-light":"https://zarathustra929-lab.github.io/css/giscus-light.css","theme-dark":"https://zarathustra929-lab.github.io/css/giscus-dark.css","mapping":"pathname","reactions-enabled":1,"emit-metadata":0,"input-position":"top","lang":"zh-CN"};
-        var attributes = {};
-        for (let option in options) {
-          if (!option.startsWith('theme-')) {
-            var key = option.startsWith('data-') ? option : 'data-' + option;
-            attributes[key] = options[option];
-          }
-        }
-        var light = 'https://zarathustra929-lab.github.io/css/giscus-light.css';
-        var dark = 'https://zarathustra929-lab.github.io/css/giscus-dark.css';
-        window.GiscusThemeLight = light;
-        window.GiscusThemeDark = dark;
-        attributes['data-theme'] = document.documentElement.getAttribute('data-user-color-scheme') === 'dark' ? dark : light;
-        for (let attribute in attributes) {
-          var value = attributes[attribute];
-          if (value === undefined || value === null || value === '') {
-            delete attributes[attribute];
-          }
-        }
-        var s = document.createElement('script');
-        s.setAttribute('src', 'https://giscus.app/client.js');
-        s.setAttribute('crossorigin', 'anonymous');
-        for (let attribute in attributes) {
-          s.setAttribute(attribute, attributes[attribute]);
-        }
-        var ss = document.getElementsByTagName('script');
-        var e = ss.length > 0 ? ss[ss.length - 1] : document.head || document.documentElement;
-        e.parentNode.insertBefore(s, e.nextSibling);
-      });
+                本文章采用 <a class="license" target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by-nc-sa/4.0">CC BY-NC-SA 4.0</a> 进行许可。
+            
+        </li>
+    </ul>
+</div>
+
+		</div>
+		
+
+		
+		<ul class="post-tags-box text-lg mt-1.5 flex-wrap justify-center flex md:hidden">
+			
+			<li class="tag-item mx-0.5">
+				<a href="/tags/%E9%9B%BE%E4%B8%AD%E9%9A%8F%E7%AC%94/">#雾中随笔</a>&nbsp;
+			</li>
+			
+		</ul>
+		
+
+		
+
+		
+		<div class="article-nav my-8 flex justify-between items-center px-2 sm:px-6 md:px-8">
+			
+			<div class="article-prev border-border-color shadow-redefine-flat shadow-shadow-color-2 rounded-medium px-4 py-2 hover:shadow-redefine-flat-hover hover:shadow-shadow-color-2">
+				<a class="prev" rel="prev" href="/2026/07/19/%E8%A7%82%E6%83%B3%C2%B7%E5%85%B6%E4%BA%8C/">
+					<span class="left arrow-icon flex justify-center items-center">
+						<i class="fa-solid fa-chevron-left"></i>
+					</span>
+					<span class="title flex justify-center items-center">
+						<span class="post-nav-title-item truncate max-w-48">观想·其二</span>
+						<span class="post-nav-item">上一篇</span>
+					</span>
+				</a>
+			</div>
+			
+			
+			<div class="article-next border-border-color shadow-redefine-flat shadow-shadow-color-2 rounded-medium px-4 py-2 hover:shadow-redefine-flat-hover hover:shadow-shadow-color-2">
+				<a class="next" rel="next" href="/2026/07/03/%E8%A7%82%E6%83%B3/">
+					<span class="title flex justify-center items-center">
+						<span class="post-nav-title-item truncate max-w-48">观想</span>
+						<span class="post-nav-item">下一篇</span>
+					</span>
+					<span class="right arrow-icon flex justify-center items-center">
+						<i class="fa-solid fa-chevron-right"></i>
+					</span>
+				</a>
+			</div>
+			
+		</div>
+		
+
+
+		
+		<div class="comment-container px-2 sm:px-6 md:px-8 pb-8">
+			<div class="comments-container mt-10 w-full ">
+    <div id="comment-anchor" class="w-full h-2.5"></div>
+    <div class="comment-area-title w-full my-1.5 md:my-2.5 text-xl md:text-3xl font-bold">
+        评论
+    </div>
+    
+
+        
+            
+    <div id="giscus-container"></div>
+    <script false defer>
+        (function() {
+            const containerId = "giscus-container";
+            const mapping = "pathname";
+            const lang = "zh-CN";
+            const inputPosition = "top";
+            const reactionsEnabled = "1" === "1";
+            const emitMetadata = "1" === "1";
+            const strict = "0" === "1";
+            const loading = "lazy";
+
+            const getTerm = () => {
+                if (mapping === "pathname") return location.pathname;
+                if (mapping === "url") return location.href;
+                if (mapping === "title") return document.title;
+                if (mapping === "og:title") {
+                    const ogTitle = document.querySelector("meta[property='og:title']");
+                    return ogTitle?.content || document.title;
+                }
+                return "";
+            };
+
+            const sendUpdate = () => {
+                const iframe = document.querySelector("iframe.giscus-frame");
+                if (!iframe) {
+                    return;
+                }
+
+                const setConfig = {
+                    theme: "preferred_color_scheme",
+                    lang,
+                    inputPosition,
+                    reactionsEnabled,
+                    emitMetadata,
+                    strict,
+                };
+
+                if (mapping !== "number") {
+                    const term = getTerm();
+                    if (term) {
+                        setConfig.term = term;
+                    }
+                }
+
+                iframe.contentWindow.postMessage(
+                    { giscus: { setConfig } },
+                    "https://giscus.app",
+                );
+            };
+
+            const loadGiscus = () => {
+                const container = document.getElementById(containerId);
+                if (!container) {
+                    return;
+                }
+
+                const iframe = container.querySelector("iframe.giscus-frame");
+                if (iframe) {
+                    sendUpdate();
+                    return;
+                }
+
+                if (container.dataset.giscusInit === "true") {
+                    return;
+                }
+
+                const giscusConfig = {
+                    src: "https://giscus.app/client.js",
+                    "data-repo": "Zoroaster929/Zoroaster929.github.io",
+                    "data-repo-id": "R_kgDOOCynbQ",
+                    "data-category": "Announcements",
+                    "data-category-id": "DIC_kwDOOCynbc4DFu7d",
+                    "data-mapping": mapping,
+                    "data-strict": "0",
+                    "data-reactions-enabled": "1",
+                    "data-emit-metadata": "1",
+                    "data-theme": "preferred_color_scheme",
+                    "data-lang": lang,
+                    "data-input-position": inputPosition,
+                    "data-loading": loading,
+                    crossorigin: "anonymous",
+                    async: true,
+                };
+
+                const giscusScript = document.createElement("script");
+                for (const key in giscusConfig) {
+                    giscusScript.setAttribute(key, giscusConfig[key]);
+                }
+                container.appendChild(giscusScript);
+                container.dataset.giscusInit = "true";
+            };
+
+            const runGiscus = () => {
+                const container = document.getElementById(containerId);
+                if (!container) {
+                    return;
+                }
+
+                if (container.querySelector("iframe.giscus-frame")) {
+                    sendUpdate();
+                    return;
+                }
+
+                loadGiscus();
+            };
+
+            runGiscus();
+        })();
     </script>
-    <noscript>Please enable JavaScript to view the comments</noscript>
 
 
-    </article>
-  
+        
+    
+</div>
 
+		</div>
+		
+	</div>
 
-          </article>
+	
+	<div class="toc-content-container">
+		<div class="post-toc-wrap">
+	<div class="post-toc">
+		<div class="toc-title">目录</div>
+		<div class="page-title">故人</div>
+		
+
+	</div>
+</div>
+	</div>
+	
+</div>
+
+			</div>
+
+			
+		</div>
+
+		<div class="main-content-footer">
+			<footer class="footer mt-5 py-5 h-auto text-base text-third-text-color relative border-t-2 border-t-border-color">
+    <div class="info-container py-3 text-center">
+        
+        <div class="text-center">
+            &copy;
+            
+              <span>2022</span>
+              -
+            
+            2026&nbsp;&nbsp;<i class="fa-solid fa-heart fa-beat" style="--fa-animation-duration: 0.5s; color: #f54545"></i>&nbsp;&nbsp;<a href="/">Zarathustra929-lab</a>
+            
+                
+                <p class="post-count space-x-0.5">
+                    <span>
+                        共撰写了 9 篇文章
+                    </span>
+                    
+                </p>
+            
         </div>
-      </div>
-    </div>
-
-    <div class="side-col d-none d-lg-block col-lg-2">
-      
-  <aside class="sidebar" style="margin-left: -1rem">
-    <div id="toc">
-  <p class="toc-header">
-    <i class="iconfont icon-list"></i>
-    <span>目录</span>
-  </p>
-  <div class="toc-body" id="toc-body"></div>
-</div>
-
-
-
-  </aside>
-
-
-    </div>
-  </div>
-</div>
-
-
-
-
-
-  
-
-
-
-  
-
-
-
-  
-
-
-
-  
-
-
-
-  
-
-
-
-
-
-
-
-    
-
-    
-      <a id="scroll-top-button" aria-label="TOP" href="#" role="button">
-        <i class="iconfont icon-arrowup" aria-hidden="true"></i>
-      </a>
-    
-
-    
-      <div class="modal fade" id="modalSearch" tabindex="-1" role="dialog" aria-labelledby="ModalLabel"
-     aria-hidden="true">
-  <div class="modal-dialog modal-dialog-scrollable modal-lg" role="document">
-    <div class="modal-content">
-      <div class="modal-header text-center">
-        <h4 class="modal-title w-100 font-weight-bold">搜索</h4>
-        <button type="button" id="local-search-close" class="close" data-dismiss="modal" aria-label="Close">
-          <span aria-hidden="true">&times;</span>
-        </button>
-      </div>
-      <div class="modal-body mx-3">
-        <div class="md-form mb-5">
-          <input type="text" id="local-search-input" class="form-control validate">
-          <label data-error="x" data-success="v" for="local-search-input">关键词</label>
+        
+            <script false src="https://cn.vercount.one/js"></script>
+            <div class="relative text-center lg:absolute lg:right-[20px] lg:top-1/2 lg:-translate-y-1/2 lg:text-right">
+                
+                    <span id="busuanzi_container_site_uv" class="lg:!block">
+                        <span class="text-sm">访问人数</span>
+                        <span id="busuanzi_value_site_uv"></span>
+                    </span>
+                
+                
+                    <span id="busuanzi_container_site_pv" class="lg:!block">
+                        <span class="text-sm">总访问量</span>
+                        <span id="busuanzi_value_site_pv"></span>
+                    </span>
+                
+            </div>
+        
+        <div class="relative text-center lg:absolute lg:left-[20px] lg:top-1/2 lg:-translate-y-1/2 lg:text-left">
+            <span class="lg:block text-sm">由 <?xml version="1.0" encoding="utf-8"?><!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd"><svg class="relative top-[2px] inline-block align-baseline" version="1.1" id="圖層_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" width="1rem" height="1rem" viewBox="0 0 512 512" enable-background="new 0 0 512 512" xml:space="preserve"><path fill="#0E83CD" d="M256.4,25.8l-200,115.5L56,371.5l199.6,114.7l200-115.5l0.4-230.2L256.4,25.8z M349,354.6l-18.4,10.7l-18.6-11V275H200v79.6l-18.4,10.7l-18.6-11v-197l18.5-10.6l18.5,10.8V237h112v-79.6l18.5-10.6l18.5,10.8V354.6z"/></svg><a target="_blank" class="text-base" href="https://hexo.io">Hexo</a> 驱动</span>
+            <span class="text-sm lg:block">主题&nbsp;<a class="text-base" target="_blank" href="https://github.com/EvanNotFound/hexo-theme-redefine">Redefine v2.9.0</a></span>
         </div>
-        <div class="list-group" id="local-search-result"></div>
-      </div>
-    </div>
-  </div>
+        
+        
+            <div>
+                博客已运行 <span class="odometer" id="runtime_days" ></span> 天 <span class="odometer" id="runtime_hours"></span> 小时 <span class="odometer" id="runtime_minutes"></span> 分钟 <span class="odometer" id="runtime_seconds"></span> 秒
+            </div>
+        
+        
+            <script false>
+                try {
+                    function odometer_init() {
+                    const elements = document.querySelectorAll('.odometer');
+                    elements.forEach(el => {
+                        new Odometer({
+                            el,
+                            format: '( ddd).dd',
+                            duration: 200
+                        });
+                    });
+                    }
+                    odometer_init();
+                } catch (error) {}
+            </script>
+        
+        
+            
+                
+        
+                
+        
+                
+
+                    
+                        <link rel="stylesheet" href="/css/redefine-skin.css">
+                
+        
+                
+
+                    
+                        <script src="/js/reading-motion.js" defer></script>
+                
+        
+                
+
+                    
+                        <script src="/js/giscus-theme.js" defer></script>
+                
+        
+        
+    </div>  
+</footer>
+		</div>
+	</div>
+
+	
+	<div class="post-tools">
+		<div class="post-tools-container">
+	<ul class="article-tools-list">
+		<!-- TOC aside toggle -->
+		
+		<li class="right-bottom-tools page-aside-toggle">
+			<i class="fa-regular fa-outdent"></i>
+		</li>
+		
+
+		<!-- go comment -->
+		
+		<li class="go-comment">
+			<i class="fa-regular fa-comments"></i>
+		</li>
+		
+	</ul>
 </div>
+	</div>
+	
+
+	<div class="right-side-tools-container">
+		<div class="side-tools-container">
+	<ul class="hidden-tools-list">
+		<li class="right-bottom-tools tool-font-adjust-plus flex justify-center items-center">
+			<i class="fa-regular fa-magnifying-glass-plus"></i>
+		</li>
+
+		<li class="right-bottom-tools tool-font-adjust-minus flex justify-center items-center">
+			<i class="fa-regular fa-magnifying-glass-minus"></i>
+		</li>
+
+		<li class="right-bottom-tools tool-dark-light-toggle flex justify-center items-center">
+			<i class="fa-regular fa-moon"></i>
+		</li>
+
+		<!-- rss -->
+		
+
+		
+
+		<li class="right-bottom-tools tool-scroll-to-bottom flex justify-center items-center">
+			<i class="fa-regular fa-arrow-down"></i>
+		</li>
+	</ul>
+
+	<ul class="visible-tools-list">
+		<li class="right-bottom-tools toggle-tools-list flex justify-center items-center">
+			<i class="fa-regular fa-cog fa-spin"></i>
+		</li>
+		
+		<li class="right-bottom-tools tool-scroll-to-top flex justify-center items-center">
+			<i class="arrow-up fas fa-arrow-up"></i>
+			<span class="percent"></span>
+		</li>
+		
+		
+	</ul>
+</div>
+	</div>
+
+	<div class="image-viewer-container" role="dialog" aria-modal="true" aria-label="图片查看器">
+	<button class="image-viewer-close" type="button" aria-label="关闭">
+		<i class="fa-solid fa-xmark"></i>
+	</button>
+	<button class="image-viewer-prev" type="button" aria-label="上一页">
+		<i class="fa-solid fa-chevron-left"></i>
+	</button>
+	<div class="image-viewer-frame">
+		<img src="" alt="">
+	</div>
+	<div class="image-viewer-exif-panel hidden absolute left-1/2 bottom-20 -translate-x-1/2 w-[min(92vw,420px)] max-h-[60vh] overflow-hidden rounded-2xl bg-background-color-transparent-80 p-4 text-left shadow-redefine-flat backdrop-blur-md" role="dialog" aria-label="EXIF" aria-hidden="true">
+		<div class="flex items-center justify-between mb-3">
+			<span class="text-sm font-semibold text-first-text-color">EXIF</span>
+			<button class="image-viewer-exif-close flex h-8 w-8 items-center justify-center rounded-full bg-background-color-transparent-80 text-first-text-color transition hover:bg-background-color-transparent-40" type="button" aria-label="关闭">
+				<i class="fa-solid fa-xmark text-[0.65rem]"></i>
+			</button>
+		</div>
+		<div class="image-viewer-exif-cards grid grid-cols-1 sm:grid-cols-2 gap-3 max-h-[50vh] overflow-y-auto pr-1 scrollbar-hide"></div>
+		<template class="image-viewer-exif-card-template">
+			<div class="rounded-lg bg-background-color-transparent-40 px-3 py-2">
+				<div class="image-viewer-exif-card-header flex items-center gap-2 mb-1">
+					<i class="image-viewer-exif-card-icon fa-solid fa-circle-info text-xs text-third-text-color"></i>
+					<div class="image-viewer-exif-card-title text-xs font-semibold text-first-text-color"></div>
+				</div>
+				<div class="image-viewer-exif-card-items flex flex-col gap-1"></div>
+			</div>
+		</template>
+	</div>
+	<button class="image-viewer-exif-toggle flex items-center gap-2 hidden absolute left-1/2 bottom-6 -translate-x-1/2 rounded-full border border-border-color bg-background-color-transparent-80 px-4 py-2 text-first-text-color backdrop-blur-md transition hover:bg-background-color-transparent-40" type="button" aria-label="EXIF" aria-expanded="false">
+		<i class="fa-solid fa-circle-info text-xs"></i>
+		<span class="text-xs font-semibold uppercase tracking-wider">EXIF</span>
+	</button>
+	<button class="image-viewer-next" type="button" aria-label="下一页">
+		<i class="fa-solid fa-chevron-right"></i>
+	</button>
+</div>
+
+
+	
+	<div class="search-pop-overlay">
+	<div class="popup search-popup">
+		<div class="search-header">
+			<span class="search-input-field-pre">
+				<i class="fa-solid fa-keyboard"></i>
+			</span>
+			<div class="search-input-container">
+				<input autocomplete="off" autocorrect="off" autocapitalize="off" placeholder="站内搜索您需要的内容..." spellcheck="false" type="search" class="search-input">
+			</div>
+			<span class="popup-btn-close">
+				<i class="fa-solid fa-times"></i>
+			</span>
+		</div>
+		<div id="search-result">
+			<div id="no-result">
+				<i class="fa-solid fa-spinner fa-spin-pulse fa-5x fa-fw"></i>
+			</div>
+		</div>
+	</div>
+</div>
+	
+
+</main>
+
+
+
+	
+<script src="/js/build/main.js" type="module"></script>
+
+
+
+    
+<script src="/js/build/libs/odometer.min.js"></script>
+
+    
+<link rel="stylesheet" href="/assets/odometer-theme-minimal.css">
+
+
+
+
+
+
+
+  
+<script src="/js/build/libs/Typed.min.js"></script>
+
+
+
+
+    
+        
+<script src="/js/build/libs/mermaid.min.js"></script>
 
     
 
-    
-  </main>
-
-  <footer>
-    <div class="footer-inner">
-  
-    <div class="footer-content">
-       <a href="https://hexo.io" target="_blank" rel="nofollow noopener"><span>Hexo</span></a> <i class="iconfont icon-love"></i> <a href="https://github.com/fluid-dev/hexo-theme-fluid" target="_blank" rel="nofollow noopener"><span>Fluid</span></a> 
-    </div>
-  
-  
-  
-</div>
-
-  </footer>
-
-  <!-- Scripts -->
-  
-  <script  src="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.js" ></script>
-  <link  rel="stylesheet" href="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.css" />
-
-  <script>
-    NProgress.configure({"showSpinner":false,"trickleSpeed":100})
-    NProgress.start()
-    window.addEventListener('load', function() {
-      NProgress.done();
-    })
-  </script>
-
-
-<script  src="https://lib.baomitu.com/jquery/3.6.4/jquery.min.js" ></script>
-<script  src="https://lib.baomitu.com/twitter-bootstrap/4.6.1/js/bootstrap.min.js" ></script>
-<script  src="/js/events.js" ></script>
-<script  src="/js/plugins.js" ></script>
-
-
-  <script  src="https://lib.baomitu.com/typed.js/2.0.12/typed.min.js" ></script>
-  <script>
-    (function (window, document) {
-      var typing = Fluid.plugins.typing;
-      var subtitle = document.getElementById('subtitle');
-      if (!subtitle || !typing) {
-        return;
-      }
-      var text = subtitle.getAttribute('data-typed-text');
-      
-        typing(text);
-      
-    })(window, document);
-  </script>
-
-
-
-
-  
-    <script  src="/js/img-lazyload.js" ></script>
-  
-
-
-
-
-  
-  <script defer>
-    if (document.getElementById('hbePass') || document.querySelector('hbe-prefix')) {
-      Fluid.utils.waitElementLoaded('hbe-prefix', function() {
-        var hbePrefix = document.querySelector('hbe-prefix');
-        hbePrefix.parentElement.classList.add('markdown-body');
-        Fluid.utils.retry(function() {
-          if (Fluid.boot && Fluid.boot.refresh) {
-            Fluid.boot.refresh();
-            return true;
-          }
-        }, 100, 10);
-      })
-    }
-  </script>
-
-
-  
-<script>
-  Fluid.utils.createScript('https://lib.baomitu.com/tocbot/4.20.1/tocbot.min.js', function() {
-    var toc = jQuery('#toc');
-    if (toc.length === 0 || !window.tocbot) { return; }
-    var boardCtn = jQuery('#board-ctn');
-    var boardTop = boardCtn.offset().top;
-
-    function isExpandAllEnabled() {
-      return CONFIG.toc && CONFIG.toc.expand_all === true;
-    }
-    function expandAllToc() {
-      if (!isExpandAllEnabled()) { return; }
-      jQuery('#toc-body .tocbot-is-collapsed').removeClass('tocbot-is-collapsed');
-    }
-    function updateTocToggle($li, $childList) {
-      var $toggle = $li.children('.toc-toggle');
-      if ($toggle.length === 0) { return; }
-      var collapsed = $childList.hasClass('tocbot-is-collapsed');
-      $toggle
-        .toggleClass('toc-toggle-collapsed', collapsed)
-        .toggleClass('toc-toggle-expanded', !collapsed);
-    }
-    function bindTocToggle() {
-      if (!isExpandAllEnabled()) { return; }
-      jQuery('#toc-body .toc-list-item').each(function() {
-        var $li = jQuery(this);
-        var $childList = $li.children('ol');
-        if ($childList.length === 0) {
-          if ($li.children('.toc-toggle').length === 0) {
-            $li.prepend('<span class="toc-toggle toc-toggle-placeholder" aria-hidden="true">›</span>');
-          }
-          return;
-        }
-
-        if ($li.children('.toc-toggle').length === 0) {
-          $li.prepend('<span class="toc-toggle toc-toggle-expanded" aria-hidden="true">›</span>');
-        }
-        updateTocToggle($li, $childList);
-      });
-      jQuery('#toc-body').off('click.tocToggle').on('click.tocToggle', '.toc-toggle', function(e) {
-        e.preventDefault();
-        e.stopPropagation();
-        var $li = jQuery(this).parent('.toc-list-item');
-        var $childList = $li.children('ol');
-        if ($childList.length === 0) { return; }
-        $childList.toggleClass('tocbot-is-collapsed');
-        updateTocToggle($li, $childList);
-      });
-      if (!window.__tocToggleObserver) {
-        window.__tocToggleObserver = new MutationObserver(function(mutations) {
-          mutations.forEach(function(mutation) {
-            if (mutation.type !== 'attributes' || mutation.attributeName !== 'class') { return; }
-            var $list = jQuery(mutation.target);
-            var $li = $list.parent('.toc-list-item');
-            if ($li.length === 0) { return; }
-            updateTocToggle($li, $list);
-          });
-        });
-        jQuery('#toc-body ol').each(function() {
-          window.__tocToggleObserver.observe(this, { attributes: true });
-        });
-      }
-    }
-    var tocConfig = Object.assign({
-      tocSelector     : '#toc-body',
-      contentSelector : '.markdown-body',
-      linkClass       : 'tocbot-link',
-      activeLinkClass : 'tocbot-active-link',
-      listClass       : 'tocbot-list',
-      isCollapsedClass: 'tocbot-is-collapsed',
-      collapsibleClass: 'tocbot-is-collapsible',
-      scrollSmooth    : true,
-      includeTitleTags: true,
-      headingsOffset  : -boardTop,
-    }, CONFIG.toc);
-    if (isExpandAllEnabled()) {
-      tocConfig.collapseDepth = 6;
-    }
-    window.tocbot.init(tocConfig);
-    if (toc.find('.toc-list-item').length > 0) {
-      toc.css('visibility', 'visible');
-    }
-    expandAllToc();
-    bindTocToggle();
-
-    Fluid.events.registerRefreshCallback(function() {
-      if ('tocbot' in window) {
-        tocbot.refresh();
-        var toc = jQuery('#toc');
-        if (toc.length === 0 || !tocbot) {
-          return;
-        }
-        if (toc.find('.toc-list-item').length > 0) {
-          toc.css('visibility', 'visible');
-        }
-        expandAllToc();
-        bindTocToggle();
-      }
-    });
-  });
-</script>
-
-
-  <script src=https://lib.baomitu.com/clipboard.js/2.0.11/clipboard.min.js></script>
-
-  <script>Fluid.plugins.codeWidget();</script>
-
-
-  
-<script>
-  Fluid.utils.createScript('https://lib.baomitu.com/anchor-js/5.0.0/anchor.min.js', function() {
-    window.anchors.options = {
-      placement: CONFIG.anchorjs.placement,
-      visible  : CONFIG.anchorjs.visible
-    };
-    if (CONFIG.anchorjs.icon) {
-      window.anchors.options.icon = CONFIG.anchorjs.icon;
-    }
-    var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
-    var res = [];
-    for (var item of el) {
-      res.push('.markdown-body > ' + item.trim());
-    }
-    if (CONFIG.anchorjs.placement === 'left') {
-      window.anchors.options.class = 'anchorjs-link-left';
-    }
-    window.anchors.add(res.join(', '));
-
-    Fluid.events.registerRefreshCallback(function() {
-      if ('anchors' in window) {
-        anchors.removeAll();
-        var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
-        var res = [];
-        for (var item of el) {
-          res.push('.markdown-body > ' + item.trim());
-        }
-        if (CONFIG.anchorjs.placement === 'left') {
-          anchors.options.class = 'anchorjs-link-left';
-        }
-        anchors.add(res.join(', '));
-      }
-    });
-  });
-</script>
-
-
-  
-<script>
-  Fluid.utils.createScript('https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.js', function() {
-    Fluid.plugins.fancyBox();
-  });
-</script>
-
-
-  <script>Fluid.plugins.imageCaption();</script>
-
-  <script  src="/js/local-search.js" ></script>
 
 
 
 
 
-<!-- 主题的启动项，将它保持在最底部 -->
-<!-- the boot of the theme, keep it at the bottom -->
-<script  src="/js/boot.js" ></script>
+
+<script src="/js/build/libs/moment-with-locales.min.js" data-swup-reload-script=""></script>
 
 
-  
 
-  <noscript>
-    <div class="noscript-warning">博客在允许 JavaScript 运行的环境下浏览效果更佳</div>
-  </noscript>
+	
 </body>
+
 </html>
