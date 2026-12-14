@@ -53,7 +53,7 @@
       : Array.prototype.slice.call(document.querySelectorAll('.markdown-body'));
 
     containers.forEach(function (container) {
-      if (!container) return;
+      if (!container || container.closest('.callout')) return;
 
       var children = Array.prototype.slice.call(container.children);
       var viewportHeight = window.innerHeight;
@@ -104,14 +104,10 @@
       ticking = false;
       var y = window.scrollY;
 
-      if (y >= limit) {
-        content.style.transform = '';
-        content.style.opacity = '';
-        return;
-      }
-
-      content.style.transform = 'translateY(' + (y * 0.22).toFixed(2) + 'px)';
-      content.style.opacity = String((1 - (y / limit) * 0.92).toFixed(3));
+      // 视差走到终点后保持淡出，避免滚到文章列表时标题突然闪回。
+      var progress = Math.min(1, Math.max(0, y / limit));
+      content.style.transform = 'translateY(' + (progress * limit * 0.22).toFixed(2) + 'px)';
+      content.style.opacity = String((1 - progress).toFixed(3));
     }
 
     window.addEventListener('scroll', function () {

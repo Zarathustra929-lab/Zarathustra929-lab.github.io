@@ -1,7 +1,7 @@
 /* ==============================================================
  *  「雾与夜」 · Redefine 皮肤层
  *
- *  通过 _config.redefine.yml 的 inject.head 引入，加载于主题样式之后。
+ *  由 scripts/redefine-details.js 加载于页头末尾，排在主题样式之后。
  *  配色沿用博客原有语言：
  *    雾 —— 暖纸底，浅色模式
  *    夜 —— 靛墨底，深色模式
@@ -194,7 +194,7 @@ samp,
 }
 
 /* 首字下沉 */
-.markdown-body > p:first-of-type::first-letter {
+.article-content.markdown-body > p:first-of-type::first-letter {
   float: left;
   font-size: 3em;
   line-height: 0.9;
@@ -204,7 +204,7 @@ samp,
 }
 
 @media (max-width: 767px) {
-  .markdown-body > p:first-of-type::first-letter {
+  .article-content.markdown-body > p:first-of-type::first-letter {
     float: none;
     font-size: inherit;
     line-height: inherit;
@@ -286,7 +286,7 @@ samp,
   background: linear-gradient(
     180deg,
     rgba(20, 18, 16, 0.42) 0%,
-    rgba(20, 18, 16, 0.10) 42%,
+    rgba(20, 18, 16, 0.29) 42%,
     rgba(20, 18, 16, 0.48) 100%
   );
 }
@@ -386,9 +386,7 @@ details.fold[open] > summary i {
  *  旋转只有 4 度——足以读出"翻页"的意思，又不至于让读者眩晕。
  *  页面根部需要一个轻微的透视，才能让 3D 旋转显出厚度。
  * -------------------------------------------------------------- */
-@view-transition {
-  navigation: auto;
-}
+/* 翻页开关需在首屏样式解析前生效，见 scripts/redefine-details.js。 */
 
 @keyframes skin-page-turn-out {
   to {
@@ -459,5 +457,229 @@ details.fold[open] > summary i {
   ::view-transition-old(root),
   ::view-transition-new(root) {
     animation: none !important;
+  }
+}
+
+/* 保留原版的全屏照片和居中标题。为打字效果预留高度，避免副标题换行时推动主标题。 */
+.home-banner-container .content {
+  width: 100%;
+  min-width: 0;
+}
+
+.home-banner-container .content .description {
+  box-sizing: border-box;
+  width: 100%;
+  padding-inline: 1.25rem;
+  text-wrap: balance;
+  transform: translateY(-9vh);
+}
+
+.home-banner-container .content .description p {
+  max-width: 100%;
+  margin-top: .8rem;
+  font-size: clamp(1.05rem, 1.7vw, 1.5rem);
+  line-height: 1.8;
+  min-height: 1.8em;
+  opacity: 1;
+  letter-spacing: .055em;
+}
+
+.home-banner-container .content .description #subtitle,
+.home-banner-container .content .description .typed-cursor {
+  font-size: inherit;
+  letter-spacing: inherit;
+}
+
+.home-banner-container .content .description,
+.home-banner-container .description #subtitle {
+  text-shadow: 0 1px 4px #100e0bc9, 0 2px 18px #100e0b99;
+}
+
+@media (max-width: 768px) {
+  .home-banner-container .content .description {
+    font-size: clamp(1.8rem, 8.1vw, 2.52rem);
+    line-height: 1.28;
+    letter-spacing: .075em;
+  }
+  .home-banner-container .content .description p {
+    min-height: 3.6em;
+    width: 15em;
+    font-size: clamp(1rem, 4.2vw, 1.18rem);
+  }
+}
+
+@media (max-width: 420px) {
+  .navbar-container .navbar-content .logo-title,
+  .navbar-container .navbar-content .logo-title h1 {
+    font-size: clamp(15px, 4.9vw, 20px);
+    white-space: nowrap;
+  }
+}
+
+/* 列表仍透出林影，正文与日期在照片的暗部也有足够对比度。 */
+.home-article-item,
+.home-content-container .home-sidebar-container {
+  --background-color-transparent-80: rgba(248, 246, 242, .91);
+}
+.dark .home-article-item,
+.dark .home-content-container .home-sidebar-container {
+  --background-color-transparent-80: rgba(27, 29, 36, .93);
+}
+.home-article-item .home-article-content,
+.article-content.markdown-body p:not(.not-markdown) {
+  color: var(--second-text-color);
+  line-height: 1.95;
+  line-break: strict;
+  text-wrap: pretty;
+}
+.article-content.markdown-body > p:not(.not-markdown) {
+  margin-bottom: 1.2em;
+}
+.article-content.markdown-body > p:first-of-type {
+  display: flow-root;
+}
+.article-content.markdown-body :is(h1,h2,h3,h4,details) {
+  scroll-margin-top: 5.5rem;
+}
+.article-content.markdown-body .callout--simple.success {
+  background-color: color-mix(in srgb, var(--primary-color) 7%, var(--background-color));
+  --callout-primary-color: var(--primary-color);
+  box-shadow: none;
+  padding-block: .5rem;
+}
+.article-content.markdown-body .callout--simple.success p {
+  margin: 0;
+  font-size: .95em;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: .04em;
+}
+details.fold > summary {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+}
+:where(a,button,summary,input,[tabindex]):focus-visible,
+.markdown-body a:not(.not-markdown):focus-visible {
+  outline: 2px solid var(--primary-color);
+  outline-offset: 3px;
+}
+@media (max-width: 768px) {
+  .article-content.markdown-body p:not(.not-markdown) {
+    font-size: max(16px, 1.05rem);
+    line-height: 1.9;
+    letter-spacing: .018em;
+  }
+  .page-container .right-side-tools-container {
+    right: max(2px, env(safe-area-inset-right));
+  }
+  .side-tools-container .right-bottom-tools {
+    width: 32px;
+    height: 36px;
+    font-size: 1.1rem;
+    border-radius: 10px;
+  }
+  .post-page-container .article-content-container .article-content {
+    padding-right: 1.2rem;
+  }
+}
+
+/* 使用本站已有的色板和原来的密码表单。 */
+#hexo-blog-encrypt .hbe-form {
+  max-width: 22rem;
+  margin: auto;
+  padding: 0 4px;
+}
+#hexo-blog-encrypt .hbe-input-default {
+  display: flex;
+  flex-direction: column-reverse;
+  width: 100%;
+  margin: 0 0 18px;
+  overflow: visible;
+}
+#hexo-blog-encrypt .hbe-input-label-default {
+  position: static;
+  width: 100%;
+  padding: 0 0 8px;
+  text-align: left;
+  pointer-events: auto;
+}
+#hexo-blog-encrypt .hbe-input-label-default::before,
+#hexo-blog-encrypt .hbe-input-label-default::after,
+#hexo-blog-encrypt .hbe-button::after {
+  display: none;
+}
+#hexo-blog-encrypt .hbe-input-label-content-default {
+  transform: none;
+  color: var(--second-text-color);
+  padding: 0;
+  font: 16px/1.6 var(--skin-serif);
+}
+#hexo-blog-encrypt .hbe-input-field-default {
+  opacity: 1;
+  margin: 0;
+  width: 100%;
+  background: var(--second-background-color);
+  color: var(--first-text-color);
+  border: 1px solid var(--border-color);
+  border-radius: 9px;
+  padding: 12px;
+  font-size: 17px;
+  transition: border-color .2s;
+}
+#hexo-blog-encrypt .hbe-input-field-default:focus {
+  border-color: var(--primary-color);
+}
+#hexo-blog-encrypt .hbe-button {
+  min-height: 44px;
+  background: var(--first-text-color);
+  color: var(--background-color);
+  box-shadow: none;
+  border: 0;
+  border-radius: 9px;
+  font: 16px var(--skin-serif);
+  text-shadow: none;
+  text-align: center;
+  text-indent: 0;
+}
+#hexo-blog-encrypt .hbe-error {
+  color: var(--copyright-info-color);
+}
+/* 抽屉展开时菜单是纸色背景，文字改用页面本身的深浅色变量。 */
+.navbar-drawer-show .navbar-container {
+  --first-text-color: inherit;
+  --second-text-color: inherit;
+  --third-text-color: inherit;
+  --default-text-color: inherit;
+  --border-color: inherit;
+}
+.navbar-drawer .drawer-navbar-item a.active {
+  color: var(--primary-color);
+}
+@media (min-width: 769px) and (max-width: 1099px) {
+  .navbar-container .navbar-content .logo-title,
+  .navbar-container .navbar-content .logo-title h1 {
+    white-space: nowrap;
+    font-size: clamp(18px, 2.35vw, 1.7rem);
+  }
+  .navbar-container .right .desktop .navbar-list {
+    gap: clamp(5px, 8vw - 57px, 22px);
+  }
+  .navbar-container .right .desktop .navbar-list .navbar-item {
+    font-size: clamp(14px, 1.6vw, 1rem);
+    white-space: nowrap;
+  }
+}
+.nf-text h1 {
+  font-size: clamp(32px, 10vw, 100px);
+  line-height: 1.2;
+  padding-right: 0;
+  color: var(--first-text-color);
+}
+
+@media print {
+  .rise {
+    opacity: 1;
+    transform: none;
+    transition: none;
   }
 }
